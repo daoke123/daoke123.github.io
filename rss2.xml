@@ -1,0 +1,1126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>老王笔记</title>
+    <link>https://189.cloudns.org/</link>
+    <language>zh-CN</language>
+    <copyright>All rights reserved 2026, 老王笔记</copyright>
+    <lastBuildDate>Thu, 10 Dec 2026 15:47:15 GMT</lastBuildDate>
+    <generator>Hexo</generator>
+    <atom:link href="https://189.cloudns.org/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>frpc 内网穿透使用教程</title>
+      <link>https://189.cloudns.org/2026/04/01/frpc-%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/</link>
+      <description>
+        <![CDATA[<p>家里没有公网 IP，又想在外面连回 NAS，靠的就是 frp。frpc 是装在客户端那一头，把内网端口映射出去。这篇记一下我的配置。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/frp/">frp</category>
+      <category domain="https://189.cloudns.org/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/">内网穿透</category>
+      <category domain="https://189.cloudns.org/tags/%E7%AB%AF%E5%8F%A3%E6%98%A0%E5%B0%84/">端口映射</category>
+      <pubDate>Wed, 01 Apr 2026 02:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>低成本家用老人摔倒监控：普通摄像头 + 飞牛 fnOS + AI 检测实战</title>
+      <link>https://189.cloudns.org/2026/03/29/%E4%BD%8E%E6%88%90%E6%9C%AC%E5%AE%B6%E7%94%A8%E8%80%81%E4%BA%BA%E6%91%94%E5%80%92%E7%9B%91%E6%8E%A7%E5%AE%9E%E6%88%98/</link>
+      <description>
+        <![CDATA[<p>家里老人一个人待着，最怕的就是没人看见的时候摔一跤。市面上那些带摔倒检测的摄像头，要么价格劝退，要么画面得传到云上，隐私和钱两头都不舒服。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/%E6%91%94%E5%80%92%E6%A3%80%E6%B5%8B/">摔倒检测</category>
+      <category domain="https://189.cloudns.org/tags/%E9%A3%9E%E7%89%9BfnOS/">飞牛fnOS</category>
+      <category domain="https://189.cloudns.org/tags/%E6%91%84%E5%83%8F%E5%A4%B4/">摄像头</category>
+      <category domain="https://189.cloudns.org/tags/%E7%9B%91%E6%8E%A7/">监控</category>
+      <pubDate>Sun, 29 Mar 2026 01:27:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Docker 部署 OpenCode 保姆级教程</title>
+      <link>https://189.cloudns.org/2026/03/18/Docker-%E9%83%A8%E7%BD%B2-OpenCode-%E4%BF%9D%E5%A7%86%E7%BA%A7%E6%95%99%E7%A8%8B/</link>
+      <description>
+        <![CDATA[<p>OpenCode 是个跑在终端里的编程助手，<a href="https://github.com/anomalyco">Anomaly</a> 做的，能接 GitHub、VSCode 这些。我图省事，直接拿 Docker 起了一个，浏览器打开就能用。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E5%AE%B9%E5%99%A8%E4%B8%8E%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1/">容器与自建服务</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/OpenCode/">OpenCode</category>
+      <category domain="https://189.cloudns.org/tags/%E9%83%A8%E7%BD%B2/">部署</category>
+      <pubDate>Wed, 18 Mar 2026 02:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>OpenWRT 安装哪吒探针</title>
+      <link>https://189.cloudns.org/2025/11/05/OpenWRT-%E5%AE%89%E8%A3%85%E5%93%AA%E5%90%92%E6%8E%A2%E9%92%88/</link>
+      <description>
+        <![CDATA[<p>在 N1 盒子上给 OpenWRT 装哪吒探针，其实就是把一个二进制文件丢进去，再写个 init 脚本让它开机自启。步骤不多，麻烦的是脚本得写对。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/%E5%93%AA%E5%90%92%E6%8E%A2%E9%92%88/">哪吒探针</category>
+      <category domain="https://189.cloudns.org/tags/OpenWrt/">OpenWrt</category>
+      <category domain="https://189.cloudns.org/tags/%E7%9B%91%E6%8E%A7/">监控</category>
+      <pubDate>Wed, 05 Nov 2025 10:05:13 GMT</pubDate>
+    </item>
+    <item>
+      <title>PVE AIO 标准路由网络配置</title>
+      <link>https://189.cloudns.org/2025/11/04/PVE-AIO-%E6%A0%87%E5%87%86%E8%B7%AF%E7%94%B1%E7%BD%91%E7%BB%9C%E9%85%8D%E7%BD%AE/</link>
+      <description>
+        <![CDATA[<p>PVE 上做 AIO（all in one），网卡怎么分是最先得定下来的事。我这台的思路很简单：一个网口进 WAN，一个网口出 LAN，剩下两个留着备用。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/PVE/">PVE</category>
+      <category domain="https://189.cloudns.org/tags/AIO/">AIO</category>
+      <category domain="https://189.cloudns.org/tags/%E7%BD%91%E6%A1%A5/">网桥</category>
+      <category domain="https://189.cloudns.org/tags/%E8%B7%AF%E7%94%B1/">路由</category>
+      <pubDate>Tue, 04 Nov 2025 12:21:16 GMT</pubDate>
+    </item>
+    <item>
+      <title>小米路由器开启SSH</title>
+      <link>https://189.cloudns.org/2025/11/04/%E5%B0%8F%E7%B1%B3%E8%B7%AF%E7%94%B1%E5%99%A8%E5%BC%80%E5%90%AFSSH/</link>
+      <description>
+        <![CDATA[<p>小米路由器开 SSH 就两条路：官方的 SSH 工具包，或者用 Xmirpatcher 直接打补丁。两条我都走过一遍，过程记在下面。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/%E5%B0%8F%E7%B1%B3%E8%B7%AF%E7%94%B1%E5%99%A8/">小米路由器</category>
+      <category domain="https://189.cloudns.org/tags/SSH/">SSH</category>
+      <category domain="https://189.cloudns.org/tags/%E5%88%B7%E6%9C%BA/">刷机</category>
+      <pubDate>Tue, 04 Nov 2025 02:11:44 GMT</pubDate>
+    </item>
+    <item>
+      <title>OpenWrt 使用 Tag 给特定的设备单独指定旁路网关的地址和 DNS</title>
+      <link>https://189.cloudns.org/2025/11/04/OpenWrt-%E4%BD%BF%E7%94%A8-Tag-%E7%BB%99%E7%89%B9%E5%AE%9A%E7%9A%84%E8%AE%BE%E5%A4%87%E5%8D%95%E7%8B%AC%E6%8C%87%E5%AE%9A%E6%97%81%E8%B7%AF%E7%BD%91%E5%85%B3%E7%9A%84%E5%9C%B0%E5%9D%80%E5%92%8C-DNS/</link>
+      <description>
+        <![CDATA[<p>家里那台电视想单独走旁路由，其它设备还老老实实走主路由。这种需求用 OpenWrt 的 Tag 正好，先把设备固定下来，再用 tag 单独给它下发网关和 DNS。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/OpenWrt/">OpenWrt</category>
+      <category domain="https://189.cloudns.org/tags/%E6%97%81%E8%B7%AF%E7%94%B1/">旁路由</category>
+      <category domain="https://189.cloudns.org/tags/DNS/">DNS</category>
+      <category domain="https://189.cloudns.org/tags/DHCP/">DHCP</category>
+      <pubDate>Tue, 04 Nov 2025 01:47:41 GMT</pubDate>
+    </item>
+    <item>
+      <title>小米路由器ipv6防火墙设置</title>
+      <link>https://189.cloudns.org/2025/11/03/%E5%B0%8F%E7%B1%B3%E8%B7%AF%E7%94%B1%E5%99%A8ipv6%E9%98%B2%E7%81%AB%E5%A2%99%E8%AE%BE%E7%BD%AE/</link>
+      <description>
+        <![CDATA[<p>IPv6 下路由器默认把外网入站挡得死死的，想从外面连回家里机器，只能手动放行端口。下面是我在小米路由器上的做法。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/%E5%B0%8F%E7%B1%B3%E8%B7%AF%E7%94%B1%E5%99%A8/">小米路由器</category>
+      <category domain="https://189.cloudns.org/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</category>
+      <category domain="https://189.cloudns.org/tags/IPv6/">IPv6</category>
+      <pubDate>Mon, 03 Nov 2025 12:10:27 GMT</pubDate>
+    </item>
+    <item>
+      <title>ubuntu-debian安装ACME</title>
+      <link>https://189.cloudns.org/2022/11/30/ubuntu-debian%E5%AE%89%E8%A3%85ACME/</link>
+      <description>
+        <![CDATA[<p>证书到期那天才想起来续，是件挺烦的事。acme.sh 装上以后基本不用管，签发、安装、自动续期一条龙，省心。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/ACME/">ACME</category>
+      <category domain="https://189.cloudns.org/tags/HTTPS/">HTTPS</category>
+      <category domain="https://189.cloudns.org/tags/%E8%AF%81%E4%B9%A6/">证书</category>
+      <category domain="https://189.cloudns.org/tags/acme-sh/">acme.sh</category>
+      <pubDate>Wed, 30 Nov 2022 03:21:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>如何在 Ubuntu 上安装 NGINX</title>
+      <link>https://189.cloudns.org/2022/11/29/%E5%A6%82%E4%BD%95%E5%9C%A8-Ubuntu-%E4%B8%8A%E5%AE%89%E8%A3%85-NGINX/</link>
+      <description>
+        <![CDATA[<p>Ubuntu 上装 Nginx 真没什么好折腾的，apt 一条命令的事，犯不上自己编译。下面是我每次装机的固定流程，照着敲就行。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Nginx/">Nginx</category>
+      <category domain="https://189.cloudns.org/tags/Ubuntu/">Ubuntu</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%89%E8%A3%85/">安装</category>
+      <pubDate>Tue, 29 Nov 2022 14:47:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Rclone挂载Google Drive网盘</title>
+      <link>https://189.cloudns.org/2022/11/22/Rclone%E6%8C%82%E8%BD%BDGoogle-Drive%E7%BD%91%E7%9B%98/</link>
+      <description>
+        <![CDATA[<hr>
+<blockquote>
+<p>VPS 磁盘小，塞点东西就满了。用 rclone 把 Google Drive 挂上来，当本地盘用，能省不少事。</p>
+</blockquote>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/rclone/">rclone</category>
+      <category domain="https://189.cloudns.org/tags/Google-Drive/">Google Drive</category>
+      <category domain="https://189.cloudns.org/tags/%E6%8C%82%E8%BD%BD/">挂载</category>
+      <pubDate>Tue, 22 Nov 2022 14:22:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>甲骨文(ARM/x86均可) 使用netboot重装系统</title>
+      <link>https://189.cloudns.org/2022/11/22/%E7%94%B2%E9%AA%A8%E6%96%87(ARMx86%E5%9D%87%E5%8F%AF)-%E4%BD%BF%E7%94%A8netboot%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/</link>
+      <description>
+        <![CDATA[<hr>
+<blockquote>
+<p>甲骨文云自带的系统镜像不太够用，用 Netboot 引导能自己挑系统装，ARM 和 x86 都走得通。</p>
+</blockquote>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E7%94%B2%E9%AA%A8%E6%96%87/">甲骨文</category>
+      <category domain="https://189.cloudns.org/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">重装系统</category>
+      <category domain="https://189.cloudns.org/tags/netboot/">netboot</category>
+      <pubDate>Tue, 22 Nov 2022 14:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>使用 rclone 每天定时备份博客</title>
+      <link>https://189.cloudns.org/2022/11/22/%E4%BD%BF%E7%94%A8-rclone-%E6%AF%8F%E5%A4%A9%E5%AE%9A%E6%97%B6%E5%A4%87%E4%BB%BD%E5%8D%9A%E5%AE%A2/</link>
+      <description>
+        <![CDATA[<hr>
+<blockquote>
+<p>博客跑在 VPS 上，数据丢了就全白干。用 rclone 加一条定时任务，每天把网站文件和数据库推到 Google Drive，睡得踏实点。</p>
+</blockquote>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/rclone/">rclone</category>
+      <category domain="https://189.cloudns.org/tags/%E5%A4%87%E4%BB%BD/">备份</category>
+      <category domain="https://189.cloudns.org/tags/cron/">cron</category>
+      <pubDate>Tue, 22 Nov 2022 03:56:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>vps常用一键脚本与命令</title>
+      <link>https://189.cloudns.org/2022/11/10/vps%E5%B8%B8%E7%94%A8%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%91%BD%E4%BB%A4/</link>
+      <description>
+        <![CDATA[<p>VPS 重装完系统，这几条基本每次都要走一遍。懒得翻笔记，干脆都放这儿。</p>
+<p>先把源更新一下。</p>
+<figure class="highlight bash"><table><t]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/%E5%91%BD%E4%BB%A4/">命令</category>
+      <category domain="https://189.cloudns.org/tags/VPS/">VPS</category>
+      <category domain="https://189.cloudns.org/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/">一键脚本</category>
+      <pubDate>Thu, 10 Nov 2022 14:24:20 GMT</pubDate>
+    </item>
+    <item>
+      <title>mjj版的linux入门教程</title>
+      <link>https://189.cloudns.org/2022/11/02/mjj%E7%89%88%E7%9A%84linux%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B/</link>
+      <description>
+        <![CDATA[<p>这篇是给刚碰 Linux 的人写的，看完能把常见软件装起来，也能自己写个一键脚本。内容写于 2021 年下半年，示例系统是 Debian GNU&#x2F;Linux 11 (bullseye)。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/Debian/">Debian</category>
+      <category domain="https://189.cloudns.org/tags/%E5%91%BD%E4%BB%A4/">命令</category>
+      <category domain="https://189.cloudns.org/tags/Linux/">Linux</category>
+      <category domain="https://189.cloudns.org/tags/%E5%85%A5%E9%97%A8/">入门</category>
+      <pubDate>Tue, 01 Nov 2022 22:24:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Github常用命令总结</title>
+      <link>https://189.cloudns.org/2022/05/29/Github%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E6%80%BB%E7%BB%93/</link>
+      <description>
+        <![CDATA[<hr>
+<blockquote>
+<p>平时在本地和 GitHub 之间来回倒腾，命令老是记不全。这里把自己常用的那些攒一份，忘了就回来翻。</p>
+</blockquote>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/%E5%91%BD%E4%BB%A4/">命令</category>
+      <category domain="https://189.cloudns.org/tags/GitHub/">GitHub</category>
+      <category domain="https://189.cloudns.org/tags/git/">git</category>
+      <pubDate>Sun, 29 May 2022 04:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>VPS采用Ed25519密钥登录</title>
+      <link>https://189.cloudns.org/2022/05/26/VPS%E9%87%87%E7%94%A8Ed25519%E5%AF%86%E9%92%A5%E7%99%BB%E5%BD%95/</link>
+      <description>
+        <![CDATA[<p>密码登录 VPS 早晚要出事，换成密钥省心。RSA 也还能用，但 Ed25519 更短更快，新机器我基本都直接上这个。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%89%E5%85%A8/">安全</category>
+      <category domain="https://189.cloudns.org/tags/SSH/">SSH</category>
+      <category domain="https://189.cloudns.org/tags/Ed25519/">Ed25519</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AF%86%E9%92%A5%E7%99%BB%E5%BD%95/">密钥登录</category>
+      <pubDate>Wed, 25 May 2022 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>docker mysql容器创建用户密码</title>
+      <link>https://189.cloudns.org/2022/05/18/docker-mysql%E5%AE%B9%E5%99%A8%E5%88%9B%E5%BB%BA%E7%94%A8%E6%88%B7%E5%AF%86%E7%A0%81/</link>
+      <description>
+        <![CDATA[<p>用 Docker 起 MySQL 很快，起完还得自己建个业务账号。root 一般不给程序直接用，权限太大，出了事不好收拾。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E5%AE%B9%E5%99%A8%E4%B8%8E%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1/">容器与自建服务</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/MySQL/">MySQL</category>
+      <category domain="https://189.cloudns.org/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</category>
+      <pubDate>Tue, 17 May 2022 21:56:21 GMT</pubDate>
+    </item>
+    <item>
+      <title>使用Caddy2作为文件服务器</title>
+      <link>https://189.cloudns.org/2022/05/15/%E4%BD%BF%E7%94%A8Caddy2%E4%BD%9C%E4%B8%BA%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8/</link>
+      <description>
+        <![CDATA[<p>想在 VPS 上开个简单的文件分享，装 Nginx 有点重。Caddy 省事得多，配置就几行，还自带 HTTPS。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Caddy/">Caddy</category>
+      <category domain="https://189.cloudns.org/tags/HTTPS/">HTTPS</category>
+      <category domain="https://189.cloudns.org/tags/%E6%96%87%E4%BB%B6%E6%9C%8D%E5%8A%A1%E5%99%A8/">文件服务器</category>
+      <pubDate>Sun, 15 May 2022 10:22:18 GMT</pubDate>
+    </item>
+    <item>
+      <title>玩客云官方系统ROOT安装哪吒探针</title>
+      <link>https://189.cloudns.org/2022/02/23/%E7%8E%A9%E5%AE%A2%E4%BA%91%E5%AE%98%E6%96%B9%E7%B3%BB%E7%BB%9FROOT%E5%AE%89%E8%A3%85%E5%93%AA%E5%90%92%E6%8E%A2%E9%92%88/</link>
+      <description>
+        <![CDATA[<p>玩客云刷回官方系统之后想装个哪吒探针，其实不复杂。丢个二进制进去，再让它开机自启就完事。</p>
+<p>下载 <a href="https://github.com/naiba/nezha">nezha-agent</a> 的 arm 版压缩包（nezha-agent_linux_arm.tar.gz），解压后把 nezha-agent 传到 &#x2F;root，给个执行权限：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> 755 nezha-agent</span><br></pre></td></tr></table></figure>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</category>
+      <category domain="https://189.cloudns.org/tags/%E5%93%AA%E5%90%92%E6%8E%A2%E9%92%88/">哪吒探针</category>
+      <category domain="https://189.cloudns.org/tags/%E7%9B%91%E6%8E%A7/">监控</category>
+      <pubDate>Wed, 23 Feb 2022 15:42:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Docker 部署 FileBrowser 文件管理器</title>
+      <link>https://189.cloudns.org/2022/02/18/docker-filebrowser/</link>
+      <description>
+        <![CDATA[<p>FileBrowser 是个基于 Web 的文件管理器，用 Docker 跑起来就是个私有网盘。局域网里传文件挺顺手。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E5%AE%B9%E5%99%A8%E4%B8%8E%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1/">容器与自建服务</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/FileBrowser/">FileBrowser</category>
+      <category domain="https://189.cloudns.org/tags/%E7%A7%81%E6%9C%89%E7%BD%91%E7%9B%98/">私有网盘</category>
+      <pubDate>Fri, 18 Feb 2022 15:50:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>自制N1 Docker Openwrt镜像及运行镜像</title>
+      <link>https://189.cloudns.org/2022/02/16/%E8%87%AA%E5%88%B6N1-Docker-Openwrt%E9%95%9C%E5%83%8F%E5%8F%8A%E8%BF%90%E8%A1%8C%E9%95%9C%E5%83%8F/</link>
+      <description>
+        <![CDATA[<p>N1 上跑 OpenWrt 容器，说穿了就两件事：自己编个 rootfs，再打成 Docker 镜像。折腾过一遍，把过程记下来。</p>
+<p>编译的时候，Target System 选 QEMU ARM Virtual Machine，Subtarget 选 ARMv8 multiplatform，别的按自己需要挑。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/OpenWrt/">OpenWrt</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <category domain="https://189.cloudns.org/tags/macvlan/">macvlan</category>
+      <pubDate>Wed, 16 Feb 2022 11:48:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>玩客云当录像机安装pyNvr</title>
+      <link>https://189.cloudns.org/2022/02/13/%E7%8E%A9%E5%AE%A2%E4%BA%91%E5%BD%93%E5%BD%95%E5%83%8F%E6%9C%BA%E5%AE%89%E8%A3%85pyNvr/</link>
+      <description>
+        <![CDATA[<p>玩客云刷完 Armbian 基本就是块吃灰的板子，拿它跑 pyNvr 当个简易 NVR，摄像头录像直接传网盘，勉强能用。脚本在 <a href="https://gitee.com/wfxzf/pyNvr">pyNvr</a>，先装好 python3。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</category>
+      <category domain="https://189.cloudns.org/tags/%E6%91%84%E5%83%8F%E5%A4%B4/">摄像头</category>
+      <category domain="https://189.cloudns.org/tags/pyNvr/">pyNvr</category>
+      <category domain="https://189.cloudns.org/tags/%E5%BD%95%E5%83%8F/">录像</category>
+      <pubDate>Sun, 13 Feb 2022 13:46:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>使用 Dockerfile 定制镜像</title>
+      <link>https://189.cloudns.org/2022/01/21/%E4%BD%BF%E7%94%A8-Dockerfile-%E5%AE%9A%E5%88%B6%E9%95%9C%E5%83%8F/</link>
+      <description>
+        <![CDATA[<p>commit 出来的镜像带着容器运行状态，不干净。正经做法还是写 Dockerfile，每一层干了什么一目了然，换台机器也能重建。拿 frps 当例子走一遍。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E5%AE%B9%E5%99%A8%E4%B8%8E%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1/">容器与自建服务</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/%E9%95%9C%E5%83%8F/">镜像</category>
+      <category domain="https://189.cloudns.org/tags/Dockerfile/">Dockerfile</category>
+      <pubDate>Fri, 21 Jan 2022 11:54:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>caddy安装</title>
+      <link>https://189.cloudns.org/2022/01/19/caddy%E5%AE%89%E8%A3%85/</link>
+      <description>
+        <![CDATA[<p>Caddy 最爽的地方是 HTTPS 全自动，配个域名就签发证书，不用像 Nginx 那样手动折腾 certbot。装一下也简单。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Caddy/">Caddy</category>
+      <category domain="https://189.cloudns.org/tags/Web%E6%9C%8D%E5%8A%A1%E5%99%A8/">Web服务器</category>
+      <category domain="https://189.cloudns.org/tags/HTTPS/">HTTPS</category>
+      <pubDate>Wed, 19 Jan 2022 12:45:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Linux 文件/文件夹的创建、复制、移动、删除</title>
+      <link>https://189.cloudns.org/2022/01/18/Linux-%E6%96%87%E4%BB%B6%E6%96%87%E4%BB%B6%E5%A4%B9%E7%9A%84%E5%88%9B%E5%BB%BA%E3%80%81%E5%A4%8D%E5%88%B6%E3%80%81%E7%A7%BB%E5%8A%A8%E3%80%81%E5%88%A0%E9%99%A4/</link>
+      <description>
+        <![CDATA[<p>刚接触 Linux 的人最容易懵的就是文件操作，全靠命令，没有资源管理器。其实常用的就那几条，记不住就当备忘查。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/%E5%91%BD%E4%BB%A4/">命令</category>
+      <category domain="https://189.cloudns.org/tags/Linux/">Linux</category>
+      <category domain="https://189.cloudns.org/tags/%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C/">文件操作</category>
+      <pubDate>Mon, 17 Jan 2022 16:37:34 GMT</pubDate>
+    </item>
+    <item>
+      <title>docker 制作自己的镜像</title>
+      <link>https://189.cloudns.org/2022/01/17/docker-%E5%88%B6%E4%BD%9C%E8%87%AA%E5%B7%B1%E7%9A%84%E9%95%9C%E5%83%8F/</link>
+      <description>
+        <![CDATA[<p>每次开新容器都要重装一遍 vim、curl、htop，太烦。把自己常用的环境做成一个基础镜像，以后直接拿它起容器，省事很多。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E5%AE%B9%E5%99%A8%E4%B8%8E%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1/">容器与自建服务</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/%E9%95%9C%E5%83%8F/">镜像</category>
+      <category domain="https://189.cloudns.org/tags/%E6%89%93%E5%8C%85/">打包</category>
+      <pubDate>Sun, 16 Jan 2022 17:16:50 GMT</pubDate>
+    </item>
+    <item>
+      <title>NginxProxyManager</title>
+      <link>https://189.cloudns.org/2022/01/12/NginxProxyManager/</link>
+      <description>
+        <![CDATA[<p>反向代理这活儿，手写 Nginx 配置容易搞错，Nginx Proxy Manager 把域名、证书、转发规则都做成网页点选，省了不少事。用 Docker 起一个，几分钟就能用。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/">反向代理</category>
+      <category domain="https://189.cloudns.org/tags/Nginx/">Nginx</category>
+      <category domain="https://189.cloudns.org/tags/%E9%9D%A2%E6%9D%BF/">面板</category>
+      <pubDate>Wed, 12 Jan 2022 15:47:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>宝塔降级7.7</title>
+      <link>https://189.cloudns.org/2022/01/12/%E5%AE%9D%E5%A1%94%E9%99%8D%E7%BA%A77.7/</link>
+      <description>
+        <![CDATA[<p>有些老脚本和插件只认宝塔 7.7，新版装上去各种不兼容。这种时候直接降到 7.7 最省事，官方的降级包还能下到。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9D%E5%A1%94%E9%9D%A2%E6%9D%BF/">宝塔面板</category>
+      <category domain="https://189.cloudns.org/tags/%E9%99%8D%E7%BA%A7/">降级</category>
+      <pubDate>Wed, 12 Jan 2022 13:08:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>常用脚本备份</title>
+      <link>https://189.cloudns.org/2022/01/12/%E5%B8%B8%E7%94%A8%E8%84%9A%E6%9C%AC%E5%A4%87%E4%BB%BD/</link>
+      <description>
+        <![CDATA[<p>一些装系统、测速、调优的常用命令，散在各篇文章里找起来麻烦，统一攒一份备份。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/%E8%84%9A%E6%9C%AC/">脚本</category>
+      <category domain="https://189.cloudns.org/tags/%E5%A4%87%E4%BB%BD/">备份</category>
+      <category domain="https://189.cloudns.org/tags/%E5%90%88%E9%9B%86/">合集</category>
+      <pubDate>Tue, 11 Jan 2022 17:56:25 GMT</pubDate>
+    </item>
+    <item>
+      <title>WARP为服务器添加IPv4/IPv6网络</title>
+      <link>https://189.cloudns.org/2022/01/10/WARP%E4%B8%BA%E6%9C%8D%E5%8A%A1%E5%99%A8%E6%B7%BB%E5%8A%A0IPv4IPv6%E7%BD%91%E7%BB%9C/</link>
+      <description>
+        <![CDATA[<p>VPS 只给了 IPv4，想补个 IPv6 或者换个出口 IP，装 WARP 最省事。用 fscarmen 的脚本，一条命令进菜单：</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/WARP/">WARP</category>
+      <category domain="https://189.cloudns.org/tags/IPv6/">IPv6</category>
+      <category domain="https://189.cloudns.org/tags/%E7%BD%91%E7%BB%9C/">网络</category>
+      <pubDate>Sun, 09 Jan 2022 21:22:37 GMT</pubDate>
+    </item>
+    <item>
+      <title>宝塔相关安装与卸载</title>
+      <link>https://189.cloudns.org/2022/01/02/%E5%AE%9D%E5%A1%94%E7%9B%B8%E5%85%B3%E5%AE%89%E8%A3%85%E4%B8%8E%E5%8D%B8%E8%BD%BD/</link>
+      <description>
+        <![CDATA[<p>装面板这事，宝塔和 aaPanel 二选一就行。国内机器用宝塔，海外机器用 aaPanel，命令都攒在这儿，用的时候直接复制。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%89%E8%A3%85/">安装</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9D%E5%A1%94%E9%9D%A2%E6%9D%BF/">宝塔面板</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8D%B8%E8%BD%BD/">卸载</category>
+      <pubDate>Sat, 01 Jan 2022 20:25:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>4行命令，设置80和443只允许CF访问，防止被扫。</title>
+      <link>https://189.cloudns.org/2021/12/21/4%E8%A1%8C%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%BE%E7%BD%AE80%E5%92%8C443%E5%8F%AA%E5%85%81%E8%AE%B8CF%E8%AE%BF%E9%97%AE%EF%BC%8C%E9%98%B2%E6%AD%A2%E8%A2%AB%E6%89%AB%E3%80%82/</link>
+      <description>
+        <![CDATA[<hr>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</sp]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/Cloudflare/">Cloudflare</category>
+      <category domain="https://189.cloudns.org/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</category>
+      <category domain="https://189.cloudns.org/tags/iptables/">iptables</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%89%E5%85%A8/">安全</category>
+      <pubDate>Tue, 21 Dec 2021 11:09:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>青龙</title>
+      <link>https://189.cloudns.org/2021/11/25/%E9%9D%92%E9%BE%99/</link>
+      <description>
+        <![CDATA[<p>青龙面板说白了就是个带网页的定时任务管理器，跑各种签到脚本很方便，Docker 一条命令就能起。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E5%AE%B9%E5%99%A8%E4%B8%8E%E8%87%AA%E5%BB%BA%E6%9C%8D%E5%8A%A1/">容器与自建服务</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1/">定时任务</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/%E9%9D%92%E9%BE%99/">青龙</category>
+      <pubDate>Thu, 25 Nov 2021 15:27:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Screen命令安装使用教程</title>
+      <link>https://189.cloudns.org/2021/08/31/Screen%E5%91%BD%E4%BB%A4%E5%AE%89%E8%A3%85%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/</link>
+      <description>
+        <![CDATA[<p>跑耗时任务最怕 SSH 断开，脚本跟着一起停。screen 就是给终端套个”壳”，断开连接程序照样跑，回来还能接上。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/screen/">screen</category>
+      <category domain="https://189.cloudns.org/tags/%E7%BB%88%E7%AB%AF/">终端</category>
+      <category domain="https://189.cloudns.org/tags/%E5%90%8E%E5%8F%B0%E8%BF%90%E8%A1%8C/">后台运行</category>
+      <pubDate>Mon, 30 Aug 2021 22:44:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>腾讯云DD 系统</title>
+      <link>https://189.cloudns.org/2021/08/30/%E8%85%BE%E8%AE%AF%E4%BA%91DD-%E7%B3%BB%E7%BB%9F/</link>
+      <description>
+        <![CDATA[<p>腾讯云的机器想重装成干净的 Debian，用萌咖的 InstallNET.sh 最省事。默认装完 root 密码是 <code>MoeClub.org</code>，登进去第一件事改掉。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/DD/">DD</category>
+      <category domain="https://189.cloudns.org/tags/%E8%85%BE%E8%AE%AF%E4%BA%91/">腾讯云</category>
+      <category domain="https://189.cloudns.org/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">重装系统</category>
+      <pubDate>Mon, 30 Aug 2021 15:38:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>水星摄像头</title>
+      <link>https://189.cloudns.org/2021/08/28/%E6%B0%B4%E6%98%9F%E6%91%84%E5%83%8F%E5%A4%B4/</link>
+      <description>
+        <![CDATA[<hr>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/%E6%91%84%E5%83%8F%E5%A4%B4/">摄像头</category>
+      <category domain="https://189.cloudns.org/tags/%E6%B0%B4%E6%98%9F/">水星</category>
+      <category domain="https://189.cloudns.org/tags/%E7%9B%91%E6%8E%A7/">监控</category>
+      <pubDate>Fri, 27 Aug 2021 19:44:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Github+jsDelivr为图片文件加速</title>
+      <link>https://189.cloudns.org/2021/08/26/Github+jsDelivr%E4%B8%BA%E5%9B%BE%E7%89%87%E6%96%87%E4%BB%B6%E5%8A%A0%E9%80%9F/</link>
+      <description>
+        <![CDATA[<hr>
+<p>博客里的图一直放仓库，直接引 raw.githubusercontent.com 的地址，国内打开经常转圈。后来换成 jsDelivr，情况好不少。原理不复杂，GitHub 仓库当存储，jsDelivr 的 CDN 帮忙分发，国内有节点。</p>
+<p><code>https://cdn.jsdelivr.net/gh/用户名/仓库名@版本号/</code> 即可访问你的内容了！<br>如本文示例：<code>https://cdn.jsdelivr.net/gh/malaohu/jscdn@1.0</code>&#x2F;</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/jsDelivr/">jsDelivr</category>
+      <category domain="https://189.cloudns.org/tags/GitHub/">GitHub</category>
+      <category domain="https://189.cloudns.org/tags/CDN/">CDN</category>
+      <category domain="https://189.cloudns.org/tags/%E5%9B%BE%E5%BA%8A/">图床</category>
+      <pubDate>Wed, 25 Aug 2021 20:12:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>老毛子固件DNSMASQ优化：AdGuardHome外挂服务</title>
+      <link>https://189.cloudns.org/2021/08/26/%E8%80%81%E6%AF%9B%E5%AD%90%E5%9B%BA%E4%BB%B6DNSMASQ%E4%BC%98%E5%8C%96%EF%BC%9AAdGuardHome%E5%A4%96%E6%8C%82%E6%9C%8D%E5%8A%A1/</link>
+      <description>
+        <![CDATA[<p>老毛子（Padavan）固件自带的 dnsmasq 其实够用，但我家里所有 DNS 查询都交给 AdGuardHome 去过滤广告，这里就把 dnsmasq 的上游指过去。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/AdGuardHome/">AdGuardHome</category>
+      <category domain="https://189.cloudns.org/tags/%E8%80%81%E6%AF%9B%E5%AD%90/">老毛子</category>
+      <category domain="https://189.cloudns.org/tags/%E8%B7%AF%E7%94%B1%E5%99%A8/">路由器</category>
+      <category domain="https://189.cloudns.org/tags/dnsmasq/">dnsmasq</category>
+      <pubDate>Wed, 25 Aug 2021 19:57:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>安装AdGuardHome</title>
+      <link>https://189.cloudns.org/2021/08/24/%E5%AE%89%E8%A3%85AdGuardHome/</link>
+      <description>
+        <![CDATA[<p>AdGuardHome 是部署在家里的 DNS 过滤器，全设备去广告，不用每台机器装客户端。arm 版有现成二进制，下载解压就能跑。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/AdGuardHome/">AdGuardHome</category>
+      <category domain="https://189.cloudns.org/tags/DNS/">DNS</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8E%BB%E5%B9%BF%E5%91%8A/">去广告</category>
+      <pubDate>Tue, 24 Aug 2021 15:58:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Debian添加swap</title>
+      <link>https://189.cloudns.org/2021/08/23/Debian%E6%B7%BB%E5%8A%A0swap/</link>
+      <description>
+        <![CDATA[<hr>
+<p>小内存的机器跑点重活就容易 OOM，编译个东西、开个数据库，内存一下见底，进程直接被内核杀掉。加个 swap 能缓一缓，虽然慢，总比被杀强。</p>
+<p>查看下Swap的大小：</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Debian/">Debian</category>
+      <category domain="https://189.cloudns.org/tags/swap/">swap</category>
+      <category domain="https://189.cloudns.org/tags/%E5%86%85%E5%AD%98/">内存</category>
+      <pubDate>Sun, 22 Aug 2021 16:37:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>定时任务cron表达式的填写规则介绍</title>
+      <link>https://189.cloudns.org/2021/08/21/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1cron%E8%A1%A8%E8%BE%BE%E5%BC%8F%E7%9A%84%E5%A1%AB%E5%86%99%E8%A7%84%E5%88%99%E4%BB%8B%E7%BB%8D/</link>
+      <description>
+        <![CDATA[<p>cron 表达式写错一个符号，任务就不跑或者乱跑。这里记的是 Quartz 那套 7 位写法（比 Linux crontab 多了秒和年），宝塔、Java 定时任务里常见。Linux 自带的 crontab 只有 5 位，别混用。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1/">定时任务</category>
+      <category domain="https://189.cloudns.org/tags/cron/">cron</category>
+      <category domain="https://189.cloudns.org/tags/%E8%A1%A8%E8%BE%BE%E5%BC%8F/">表达式</category>
+      <pubDate>Fri, 20 Aug 2021 20:15:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>甲骨文ubuntu20.04安装了宝塔无法打开面板</title>
+      <link>https://189.cloudns.org/2021/08/18/%E7%94%B2%E9%AA%A8%E6%96%87ubuntu20.04%E5%AE%89%E8%A3%85%E4%BA%86%E5%AE%9D%E5%A1%94%E6%97%A0%E6%B3%95%E6%89%93%E5%BC%80%E9%9D%A2%E6%9D%BF/</link>
+      <description>
+        <![CDATA[<p> oracle cloud 上装宝塔，其他系统都正常，唯独 Ubuntu 20.04 装完面板打不开。防火墙放行了，后台安全组也开了全部端口，还是连不上，折腾半天发现是 iptables 的事。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E7%94%B2%E9%AA%A8%E6%96%87/">甲骨文</category>
+      <category domain="https://189.cloudns.org/tags/Ubuntu/">Ubuntu</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9D%E5%A1%94%E9%9D%A2%E6%9D%BF/">宝塔面板</category>
+      <pubDate>Tue, 17 Aug 2021 19:14:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>甲骨文改成root密码登录</title>
+      <link>https://189.cloudns.org/2021/08/18/%E7%94%B2%E9%AA%A8%E6%96%87%E6%94%B9%E6%88%90root%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95/</link>
+      <description>
+        <![CDATA[<p>甲骨文免费 VPS 的默认系统只能用密钥登录，想用 root 密码得自己开。这套流程走一遍，顺便把 SSH 端口也改了。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E7%94%B2%E9%AA%A8%E6%96%87/">甲骨文</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AF%86%E9%92%A5/">密钥</category>
+      <category domain="https://189.cloudns.org/tags/SSH/">SSH</category>
+      <category domain="https://189.cloudns.org/tags/root/">root</category>
+      <pubDate>Tue, 17 Aug 2021 18:38:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>修改宝塔OneDrive插件API为自己的E5续命</title>
+      <link>https://189.cloudns.org/2021/08/17/%E4%BF%AE%E6%94%B9%E5%AE%9D%E5%A1%94OneDrive%E6%8F%92%E4%BB%B6API%E4%B8%BA%E8%87%AA%E5%B7%B1%E7%9A%84E5%E7%BB%AD%E5%91%BD/</link>
+      <description>
+        <![CDATA[<p>宝塔的 OneDrive 插件用的是公共 API，用的人多了容易被微软限流，挂载经常掉。把自己 E5 账号的 Azure 应用注册信息换进去，相当于走自己的通道，稳定不少。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/OneDrive/">OneDrive</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9D%E5%A1%94/">宝塔</category>
+      <category domain="https://189.cloudns.org/tags/E5/">E5</category>
+      <category domain="https://189.cloudns.org/tags/API/">API</category>
+      <pubDate>Tue, 17 Aug 2021 11:57:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Padavan防火墙ipv6配置</title>
+      <link>https://189.cloudns.org/2021/08/11/Padavan%E9%98%B2%E7%81%AB%E5%A2%99ipv6%E9%85%8D%E7%BD%AE/</link>
+      <description>
+        <![CDATA[<p>老毛子固件默认把 IPv6 入站全挡了，想从外网访问家里的 NAS 或者监控，得手动加 ip6tables 规则。这几段是我自己在用的，按场景分好了，照着改 IP 就行。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/Padavan/">Padavan</category>
+      <category domain="https://189.cloudns.org/tags/%E8%80%81%E6%AF%9B%E5%AD%90/">老毛子</category>
+      <category domain="https://189.cloudns.org/tags/%E9%98%B2%E7%81%AB%E5%A2%99/">防火墙</category>
+      <category domain="https://189.cloudns.org/tags/IPv6/">IPv6</category>
+      <pubDate>Wed, 11 Aug 2021 00:41:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>MoeClub.org萌咖一键网络重装正式支持 Oracle/甲骨文/亚马逊Amazon</title>
+      <link>https://189.cloudns.org/2021/04/05/MoeClub.org%E8%90%8C%E5%92%96%E4%B8%80%E9%94%AE%E7%BD%91%E7%BB%9C%E9%87%8D%E8%A3%85%E6%AD%A3%E5%BC%8F%E6%94%AF%E6%8C%81-Oracle%E7%94%B2%E9%AA%A8%E6%96%87%E4%BA%9A%E9%A9%AC%E9%80%8AAmazon/</link>
+      <description>
+        <![CDATA[<p>萌咖的的网络重装脚本在甲骨文这类机器上很好用，能直接把系统换成干净的 Debian 或 Ubuntu，不用挂载 ISO。原系统建议用 Ubuntu 16，Ubuntu 18 当时还有点小毛病。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E7%94%B2%E9%AA%A8%E6%96%87/">甲骨文</category>
+      <category domain="https://189.cloudns.org/tags/VPS/">VPS</category>
+      <category domain="https://189.cloudns.org/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">重装系统</category>
+      <category domain="https://189.cloudns.org/tags/%E8%90%8C%E5%92%96/">萌咖</category>
+      <pubDate>Sun, 04 Apr 2021 22:33:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>一键DD脚本</title>
+      <link>https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/</link>
+      <description>
+        <![CDATA[<p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/DD/">DD</category>
+      <category domain="https://189.cloudns.org/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/">重装系统</category>
+      <category domain="https://189.cloudns.org/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/">一键脚本</category>
+      <pubDate>Sun, 04 Apr 2021 17:02:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>n1用的mini docker openwrt</title>
+      <link>https://189.cloudns.org/2021/02/27/n1%E7%94%A8%E7%9A%84mini-docker-openwrt/</link>
+      <description>
+        <![CDATA[<hr>
+<p>基于openwrt官方19.07.5固件打包制作。<br>请勿当路由使用（不包含路由组件），适合做有管理界面的mini Linux跑一些小应用比如京东签到。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip link set eth0 promisc on</span><br></pre></td></tr></table></figure>
+
+<p>创建虚拟macvlan网卡(IP、网关请根据自己的网络修改)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker network create -d macvlan --subnet=192.168.11.0/24 --gateway=192.168.11.1 -o parent=eth0 macnet</span><br></pre></td></tr></table></figure>
+
+<p>创建openwrt容器</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">docker run -d --restart always --name openwrt --network macnet --privileged 99010/openwrt /sbin/init</span><br><span class="line">docker run --restart always --name openwrt -d --network macnet --privileged sulinggg/openwrt-mini:arm64 /sbin/init</span><br></pre></td></tr></table></figure>
+
+<p>进入容器并修改相关参数</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker exec -it openwrt bash</span><br></pre></td></tr></table></figure>
+
+<p>执行完这条命令就进到 OpenWrt 的命令行里了，接下来改它的网络配置：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">vi /etc/config/network</span><br></pre></td></tr></table></figure>
+
+<p>我们需要更改 Lan 口设置：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">config interface &#x27;lan&#x27;</span><br><span class="line">        option type &#x27;bridge&#x27;</span><br><span class="line">        option ifname &#x27;eth0&#x27;</span><br><span class="line">        option proto &#x27;static&#x27;</span><br><span class="line">        option ipaddr &#x27;192.168.3.88&#x27;</span><br><span class="line">        option netmask &#x27;255.255.255.0&#x27;</span><br><span class="line">        option ip6assign &#x27;60&#x27;</span><br><span class="line">        option gateway &#x27;192.168.3.1&#x27;</span><br><span class="line">        option broadcast &#x27;192.168.3.255&#x27;</span><br><span class="line">        option dns &#x27;192.168.3.1&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>6.重启网络</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">/etc/init.d/network restart</span><br></pre></td></tr></table></figure>
+
+<p>京东签到的ipk下载<br><a href="https://github.com/jerrykuku/luci-app-jd-dailybonus">https://github.com/jerrykuku/luci-app-jd-dailybonus</a><br><a href="https://hub.docker.com/r/sulinggg/openwrt-mini">https://hub.docker.com/r/sulinggg/openwrt-mini</a></p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/OpenWrt/">OpenWrt</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <category domain="https://189.cloudns.org/tags/%E6%97%81%E8%B7%AF%E7%94%B1/">旁路由</category>
+      <pubDate>Fri, 26 Feb 2021 19:48:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>简单好用的ddns -go</title>
+      <link>https://189.cloudns.org/2021/02/27/%E7%AE%80%E5%8D%95%E5%A5%BD%E7%94%A8%E7%9A%84ddns-go/</link>
+      <description>
+        <![CDATA[<hr>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/DDNS/">DDNS</category>
+      <category domain="https://189.cloudns.org/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/">内网穿透</category>
+      <category domain="https://189.cloudns.org/tags/ddns-go/">ddns-go</category>
+      <pubDate>Fri, 26 Feb 2021 19:39:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>N1 Armbian 安装 docker 并启用 OpenWrt</title>
+      <link>https://189.cloudns.org/2021/02/15/N1-Armbian-%E5%AE%89%E8%A3%85-docker-%E5%B9%B6%E5%90%AF%E7%94%A8-OpenWrt/</link>
+      <description>
+        <![CDATA[<p>N1 刷了 Armbian 之后，用它跑 OpenWrt 当旁路由是经典玩法。用 Docker 装最方便，几条命令的事，不折腾系统分区。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/Armbian/">Armbian</category>
+      <category domain="https://189.cloudns.org/tags/OpenWrt/">OpenWrt</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <pubDate>Mon, 15 Feb 2021 10:40:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>GitHub 克隆太慢的解决方法</title>
+      <link>https://189.cloudns.org/2021/02/06/GitHub-%E5%85%8B%E9%9A%86%E5%A4%AA%E6%85%A2%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/</link>
+      <description>
+        <![CDATA[<hr>
+<p>克隆 GitHub 上的仓库，卡在 <code>Receiving objects</code> 半天不动，进度条一格一格挪，这事谁碰上都烦。</p>
+<p>比如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/lxk0301/jd_scripts.git</span><br></pre></td></tr></table></figure>
+
+<p>以前有个偷懒的办法，在 com 后面加 <code>.cnpmjs.org</code>，走国内镜像。这个镜像早就停了，域名解析不到，老教程里还在传，改完只会多等一次超时。别照着抄了。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/GitHub/">GitHub</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8A%A0%E9%80%9F/">加速</category>
+      <category domain="https://189.cloudns.org/tags/git/">git</category>
+      <pubDate>Fri, 05 Feb 2021 23:42:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>lnmp+froxlor</title>
+      <link>https://189.cloudns.org/2021/01/31/lnmp+froxlor/</link>
+      <description>
+        <![CDATA[<p>想在一台 VPS 上开多个虚拟主机又不想装面板，LNMP 加 Froxlor 是个轻量组合。LNMP 负责底层的 Nginx、MySQL、PHP，Froxlor 管域名、FTP 和邮箱这类面板功能。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/LNMP/">LNMP</category>
+      <category domain="https://189.cloudns.org/tags/Froxlor/">Froxlor</category>
+      <category domain="https://189.cloudns.org/tags/%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA/">虚拟主机</category>
+      <pubDate>Sat, 30 Jan 2021 22:26:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>VPS性能测试脚本</title>
+      <link>https://189.cloudns.org/2021/01/25/VPS%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95%E8%84%9A%E6%9C%AC/</link>
+      <description>
+        <![CDATA[<hr>
+<p>换机器的时候总想先跑个分，看看这台到底什么水平。我用得最多的是 bench.sh，脚本不大，一条命令能出系统信息、磁盘 IO 和几个节点的下载速度，支持 IPv6。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/VPS/">VPS</category>
+      <category domain="https://189.cloudns.org/tags/%E6%80%A7%E8%83%BD%E6%B5%8B%E8%AF%95/">性能测试</category>
+      <category domain="https://189.cloudns.org/tags/%E8%B7%91%E5%88%86/">跑分</category>
+      <pubDate>Mon, 25 Jan 2021 14:14:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Debian 8安装vnStat统计vps流量</title>
+      <link>https://189.cloudns.org/2021/01/16/Debian-8%E5%AE%89%E8%A3%85vnStat%E7%BB%9F%E8%AE%A1vps%E6%B5%81%E9%87%8F/</link>
+      <description>
+        <![CDATA[<hr>
+<p>前阵子翻流量账单，发现比自己估的多了一截。机器上到底跑了多少，心里没底，就装了个 vnStat。它不抓包，只读网卡的计数器，占的资源很少，1G 内存的小机器也带得动。</p>
+<h2 id="先看清网卡名"><a href="#先看清网卡名" class="headerlink" title="先看清网卡名"></a>先看清网卡名</h2><p>装之前先确认网卡叫什么：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip a</span><br></pre></td></tr></table></figure>
+
+<p>多数机器是 eth0，KVM 的有时叫 ens3，OpenVZ 的常见 venet0。后面的命令照着替换就行，名字写错会直接报找不到设备。</p>
+<h2 id="建库这一步别省"><a href="#建库这一步别省" class="headerlink" title="建库这一步别省"></a>建库这一步别省</h2><p>Debian 8 源里的 vnStat 版本偏老，装完不会自动建库，得手动跑一次：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">apt-get install vnstat #apt安装</span><br><span class="line">vnstat -u -i eth0 #生成流量统计数据库 ‘eth0’用’ip a’命令查看</span><br><span class="line">systemctl stop vnstat #停止 vnStat 服务</span><br></pre></td></tr></table></figure>
+
+<p><code>-u</code> 是 update，第一次执行会创建数据库文件。这时候要是报 <code>Error: Unable to open database ... Permission denied</code>，多半是服务在跑，文件被锁住了，先停掉服务再执行一遍。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Debian/">Debian</category>
+      <category domain="https://189.cloudns.org/tags/vnStat/">vnStat</category>
+      <category domain="https://189.cloudns.org/tags/%E6%B5%81%E9%87%8F%E7%BB%9F%E8%AE%A1/">流量统计</category>
+      <pubDate>Sat, 16 Jan 2021 14:04:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Debian8小内存环境安装Caddy+PHP5+SQLite3</title>
+      <link>https://189.cloudns.org/2020/12/17/Debian8%E5%B0%8F%E5%86%85%E5%AD%98%E7%8E%AF%E5%A2%83%E5%AE%89%E8%A3%85Caddy+PHP5+SQLite3/</link>
+      <description>
+        <![CDATA[<p>入手过一台 128M 内存的小鸡，LNMP 根本编不动，编译到一半就爆内存。后来发现 Caddy 这套组合特别省资源，Caddy 本身是 Go 写的，占内存很小，配上 PHP5 和 SQLite3，跑个小站点绰绰有余。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Debian/">Debian</category>
+      <category domain="https://189.cloudns.org/tags/Caddy/">Caddy</category>
+      <category domain="https://189.cloudns.org/tags/PHP/">PHP</category>
+      <category domain="https://189.cloudns.org/tags/SQLite/">SQLite</category>
+      <category domain="https://189.cloudns.org/tags/%E5%B0%8F%E5%86%85%E5%AD%98/">小内存</category>
+      <pubDate>Thu, 17 Dec 2020 12:29:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>谷歌云ssh开启root密码登录</title>
+      <link>https://189.cloudns.org/2020/12/17/%E8%B0%B7%E6%AD%8C%E4%BA%91ssh%E5%BC%80%E5%90%AFroot%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95/</link>
+      <description>
+        <![CDATA[<p>谷歌云的机器默认只能密钥登录，想用 root 密码得手动开。先去控制台点「从浏览器打开 SSH 连接」，进去了再改配置。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E8%B0%B7%E6%AD%8C%E4%BA%91/">谷歌云</category>
+      <category domain="https://189.cloudns.org/tags/SSH/">SSH</category>
+      <category domain="https://189.cloudns.org/tags/root%E7%99%BB%E5%BD%95/">root登录</category>
+      <pubDate>Thu, 17 Dec 2020 12:22:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Linux VPS常用命令集合备忘录</title>
+      <link>https://189.cloudns.org/2020/12/17/Linux-VPS%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86%E5%90%88%E5%A4%87%E5%BF%98%E5%BD%95/</link>
+      <description>
+        <![CDATA[<p>玩 VPS 久了，很多命令敲完就忘，下来再查又得翻半天。干脆把常用的攒成一份备忘，用的时候直接翻。这篇会一直加。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/VPS/">VPS</category>
+      <category domain="https://189.cloudns.org/tags/Linux/">Linux</category>
+      <category domain="https://189.cloudns.org/tags/%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">常用命令</category>
+      <category domain="https://189.cloudns.org/tags/%E5%A4%87%E5%BF%98%E5%BD%95/">备忘录</category>
+      <pubDate>Thu, 17 Dec 2020 12:19:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>bbr加速脚本合集</title>
+      <link>https://189.cloudns.org/2020/12/14/bbr%E5%8A%A0%E9%80%9F%E8%84%9A%E6%9C%AC%E5%90%88%E9%9B%86/</link>
+      <description>
+        <![CDATA[<hr>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8A%A0%E9%80%9F/">加速</category>
+      <category domain="https://189.cloudns.org/tags/BBR/">BBR</category>
+      <category domain="https://189.cloudns.org/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/">一键脚本</category>
+      <pubDate>Mon, 14 Dec 2020 14:21:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>speedtest-x</title>
+      <link>https://189.cloudns.org/2020/12/14/speedtest-x/</link>
+      <description>
+        <![CDATA[<hr>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/speedtest/">speedtest</category>
+      <category domain="https://189.cloudns.org/tags/VPS/">VPS</category>
+      <category domain="https://189.cloudns.org/tags/%E6%B5%8B%E9%80%9F/">测速</category>
+      <pubDate>Mon, 14 Dec 2020 13:56:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Debian CentOS修改时区</title>
+      <link>https://189.cloudns.org/2020/12/12/Debian-CentOS%E4%BF%AE%E6%94%B9%E6%97%B6%E5%8C%BA/</link>
+      <description>
+        <![CDATA[<hr>
+<p>时区不对，日志时间全歪。查一个问题，日志里写着凌晨三点，其实是上午十一点，来回换算能把自己绕晕。改时区本身不复杂，两条路：一条交互式选，一条直接命令设。</p>
+<p>Debian 系可以跑：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dpkg-reconfigure tzdata</span><br></pre></td></tr></table></figure>
+
+<p>出来一个蓝底的文字界面，先选大洲，再选城市。找不到上海就选 Asia，再翻到 Shanghai。选完系统自己写好 <code>/etc/localtime</code>，不用重启。</p>
+<p>不想点菜单的，一条命令更省事：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">timedatectl set-timezone Asia/Shanghai</span><br></pre></td></tr></table></figure>
+
+<p>这条在 Debian 9 以后和 CentOS 7 以后都能用，前提是系统跑着 systemd。设完立刻生效，连服务都不用重载。</p>
+<p>CentOS 7 以上的做法完全一样，<code>timedatectl set-timezone Asia/Shanghai</code>，然后 <code>timedatectl</code> 看一眼输出，Time zone 那一行是 <code>Asia/Shanghai (CST, +0800)</code> 就对了。</p>
+<p>老一点的 CentOS 6 没有 timedatectl，得手动软链：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ln</span> -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime</span><br></pre></td></tr></table></figure>
+
+<p>顺手把 <code>/etc/sysconfig/clock</code> 里的 <code>ZONE</code> 改成 <code>Asia/Shanghai</code>，不然重启又回去。</p>
+<p>设完都验一下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">date</span></span><br><span class="line"><span class="built_in">date</span> -R</span><br></pre></td></tr></table></figure>
+
+<p>第一条看本地时间对不对，第二条看时区偏移是不是 +0800。差八小时就是没生效，或者你改的是硬件时钟。</p>
+<h2 id="语言环境也跟着改一下"><a href="#语言环境也跟着改一下" class="headerlink" title="语言环境也跟着改一下"></a>语言环境也跟着改一下</h2><p>时区改完，中文输出还是乱码或者英文，那是 locale 的事。原文这里写的 <code>env grep LANG</code> 少了一个管道符，正确的是：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">env</span> | grep LANG</span><br></pre></td></tr></table></figure>
+
+<p>能看到 <code>LANG=zh_CN.UTF-8</code> 或者 <code>LANG=en_US.UTF-8</code> 这类。想临时切英文环境，直接导出：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> LANG=en_US.UTF-8</span><br></pre></td></tr></table></figure>
+
+<p>注意 en 表示语言，US 表示国家，UTF-8 表示编码。这句只在当前会话有效，关掉终端就没了。要永久生效得写进 <code>/etc/default/locale</code> 或者 <code>~/.bashrc</code>。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/CentOS/">CentOS</category>
+      <category domain="https://189.cloudns.org/tags/Debian/">Debian</category>
+      <category domain="https://189.cloudns.org/tags/%E6%97%B6%E5%8C%BA/">时区</category>
+      <pubDate>Fri, 11 Dec 2020 17:24:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>debian shell脚本加入开机启动</title>
+      <link>https://189.cloudns.org/2020/12/12/debian-shell%E8%84%9A%E6%9C%AC%E5%8A%A0%E5%85%A5%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8/</link>
+      <description>
+        <![CDATA[<p>Debian 下想让一个脚本开机自动跑，最省事的办法是用 crontab 的 <code>@reboot</code>，一行搞定，不用写 systemd 服务。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/Debian/">Debian</category>
+      <category domain="https://189.cloudns.org/tags/shell/">shell</category>
+      <category domain="https://189.cloudns.org/tags/%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8/">开机启动</category>
+      <pubDate>Fri, 11 Dec 2020 17:22:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Arm Linux二进制程序合集</title>
+      <link>https://189.cloudns.org/2020/11/26/Arm-Linux%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%A8%8B%E5%BA%8F%E5%90%88%E9%9B%86/</link>
+      <description>
+        <![CDATA[<p>N1、玩客云这类 ARM 盒子装 Docker 很勉强，好在不少程序直接提供 arm64 的二进制，下载下来就能跑，一点不折腾。这里记几个我装过的。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</category>
+      <category domain="https://189.cloudns.org/tags/%E4%BA%8C%E8%BF%9B%E5%88%B6/">二进制</category>
+      <category domain="https://189.cloudns.org/tags/ARM/">ARM</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <pubDate>Thu, 26 Nov 2020 15:56:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>7ghost 反向代理神器</title>
+      <link>https://189.cloudns.org/2020/11/26/7ghost-%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86%E7%A5%9E%E5%99%A8/</link>
+      <description>
+        <![CDATA[<hr>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/7ghost/">7ghost</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/">反向代理</category>
+      <category domain="https://189.cloudns.org/tags/%E5%BB%BA%E7%AB%99/">建站</category>
+      <pubDate>Wed, 25 Nov 2020 19:53:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Linux 格式化硬盘、分区</title>
+      <link>https://189.cloudns.org/2020/10/22/Linux-%E6%A0%BC%E5%BC%8F%E5%8C%96%E7%A1%AC%E7%9B%98%E3%80%81%E5%88%86%E5%8C%BA/</link>
+      <description>
+        <![CDATA[<p>新硬盘挂到机器上，得先分区、格式化、挂载才能用。这套流程用 fdisk 走一遍就熟了，记一下步骤。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/Linux/">Linux</category>
+      <category domain="https://189.cloudns.org/tags/%E7%A1%AC%E7%9B%98%E5%88%86%E5%8C%BA/">硬盘分区</category>
+      <category domain="https://189.cloudns.org/tags/%E6%A0%BC%E5%BC%8F%E5%8C%96/">格式化</category>
+      <category domain="https://189.cloudns.org/tags/fdisk/">fdisk</category>
+      <pubDate>Thu, 22 Oct 2020 10:54:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>N1 armbian 前期基本操作管理</title>
+      <link>https://189.cloudns.org/2020/10/16/N1-armbian-%E5%89%8D%E6%9C%9F%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C%E7%AE%A1%E7%90%86/</link>
+      <description>
+        <![CDATA[<p>N1 刷完 Armbian，头一件事就是做初始化：改密码、固定 MAC、换国内源、开 BBR、装 Docker。这些步骤每刷一次机都要来一遍，攒成一篇备忘。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/Armbian/">Armbian</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <category domain="https://189.cloudns.org/tags/Linux/">Linux</category>
+      <category domain="https://189.cloudns.org/tags/%E5%88%9D%E5%A7%8B%E5%8C%96/">初始化</category>
+      <pubDate>Fri, 16 Oct 2020 12:32:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>玩客云安装AdGuardHome</title>
+      <link>https://189.cloudns.org/2020/10/12/%E7%8E%A9%E5%AE%A2%E4%BA%91%E5%AE%89%E8%A3%85AdGuardHome/</link>
+      <description>
+        <![CDATA[<p>玩客云刷了 Armbian 之后，除了当下载机，拿它跑 AdGuardHome 当全屋 DNS 过滤器也很合适。它是 armv7 架构，别下成 arm64 的包，我这里用的是官方的 armv7 二进制。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</category>
+      <category domain="https://189.cloudns.org/tags/AdGuardHome/">AdGuardHome</category>
+      <category domain="https://189.cloudns.org/tags/DNS/">DNS</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8E%BB%E5%B9%BF%E5%91%8A/">去广告</category>
+      <pubDate>Mon, 12 Oct 2020 10:03:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Linux VPS流量查看/监测工具 -- vnStat</title>
+      <link>https://189.cloudns.org/2020/10/11/Linux-VPS%E6%B5%81%E9%87%8F%E6%9F%A5%E7%9C%8B%E7%9B%91%E6%B5%8B%E5%B7%A5%E5%85%B7-vnStat/</link>
+      <description>
+        <![CDATA[<hr>
+<p>vnstat安装步骤，软件包和编译安装任选一种方法即可<br>CentOS需要先安装EPEL第三方源，安装好EPEL后执行命令：yum install vnstat 即可安装上vnstat，安装过程可能会要求输入y 进行确认。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/vnStat/">vnStat</category>
+      <category domain="https://189.cloudns.org/tags/%E6%B5%81%E9%87%8F%E7%9B%91%E6%8E%A7/">流量监控</category>
+      <category domain="https://189.cloudns.org/tags/Linux/">Linux</category>
+      <pubDate>Sun, 11 Oct 2020 10:37:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>N1 ARMBIAN 固定MAC</title>
+      <link>https://189.cloudns.org/2020/10/10/N1-ARMBIAN-%E5%9B%BA%E5%AE%9AMAC/</link>
+      <description>
+        <![CDATA[<hr>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/Armbian/">Armbian</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <category domain="https://189.cloudns.org/tags/MAC%E5%9C%B0%E5%9D%80/">MAC地址</category>
+      <pubDate>Sat, 10 Oct 2020 15:48:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>动态域名解析dns</title>
+      <link>https://189.cloudns.org/2020/10/09/%E5%8A%A8%E6%80%81%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90dns/</link>
+      <description>
+        <![CDATA[<hr>
+<p><a href="https://github.com/NewFuture/DDNS">https://github.com/NewFuture/DDNS</a></p>
+<p>家里宽]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/DDNS/">DDNS</category>
+      <category domain="https://189.cloudns.org/tags/%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90/">域名解析</category>
+      <category domain="https://189.cloudns.org/tags/dns/">dns</category>
+      <pubDate>Fri, 09 Oct 2020 14:24:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>玩客云宝塔5.9版本</title>
+      <link>https://189.cloudns.org/2020/10/09/%E7%8E%A9%E5%AE%A2%E4%BA%91%E5%AE%9D%E5%A1%945.9%E7%89%88%E6%9C%AC/</link>
+      <description>
+        <![CDATA[<p>玩客云（armv7）装宝塔 5.9 这套老版本，还能凑合跑个轻量站点。新版宝塔对 ARM 支持不友好，5.9 是我试下来最稳的。装之前记得备份，这机器内存小，别装太多东西。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
+      <category domain="https://189.cloudns.org/tags/%E7%8E%A9%E5%AE%A2%E4%BA%91/">玩客云</category>
+      <category domain="https://189.cloudns.org/tags/%E5%BB%BA%E7%AB%99/">建站</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9D%E5%A1%94%E9%9D%A2%E6%9D%BF/">宝塔面板</category>
+      <pubDate>Thu, 08 Oct 2020 18:10:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>花生壳5.0 for 树莓派</title>
+      <link>https://189.cloudns.org/2020/10/09/%E8%8A%B1%E7%94%9F%E5%A3%B35.0-for-%E6%A0%91%E8%8E%93%E6%B4%BE/</link>
+      <description>
+        <![CDATA[<hr>
+<p>树莓派扔在家里当小服务器，想在外面连回来，又懒得折腾端口映射，花生壳算是省事的一条路。5.0 这版有专门给树莓派的包，装完拿 SN 去后台绑一下就能用。</p>
+<p>一、下载</p>
+<p>在<a href="https://hsk.oray.com/download/">花生壳下载页面</a>，找到树莓派5.0并下载。安装包下载到本地电脑后，可以通过WinSCP等工具将安装包传输到树莓派中。树莓派本身能上网的话，直接在板子上 wget 更省事。</p>
+<p>传之前先看一眼架构，包别下错：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">uname</span> -m</span><br></pre></td></tr></table></figure>
+
+<p>输出 aarch64 就是 64 位系统，armv7l 是 32 位，下载页的包名里一般带着架构，对不上装不上。</p>
+<p>二、安装</p>
+<p>注意：安装花生壳前，需输入命令：sudo -s 切换到管理员权限。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> -s</span><br></pre></td></tr></table></figure>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/DDNS/">DDNS</category>
+      <category domain="https://189.cloudns.org/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/">内网穿透</category>
+      <category domain="https://189.cloudns.org/tags/%E8%8A%B1%E7%94%9F%E5%A3%B3/">花生壳</category>
+      <category domain="https://189.cloudns.org/tags/%E6%A0%91%E8%8E%93%E6%B4%BE/">树莓派</category>
+      <pubDate>Thu, 08 Oct 2020 18:07:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>ArmBian做ZeroTier内网穿透</title>
+      <link>https://189.cloudns.org/2020/10/09/ArmBian%E5%81%9AZeroTier%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/</link>
+      <description>
+        <![CDATA[<p>ZeroTier 组网是我用过最省事的方案，不用公网 IP、不用端口映射，装个客户端加个网络 ID 就能把异地的设备拉到一个网段里。N1、玩客云刷了 Armbian 之后也能装。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/Armbian/">Armbian</category>
+      <category domain="https://189.cloudns.org/tags/%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F/">内网穿透</category>
+      <category domain="https://189.cloudns.org/tags/ZeroTier/">ZeroTier</category>
+      <category domain="https://189.cloudns.org/tags/%E7%BB%84%E7%BD%91/">组网</category>
+      <pubDate>Thu, 08 Oct 2020 18:03:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>利用宝塔面板实现阿里云DDNS更新</title>
+      <link>https://189.cloudns.org/2020/10/03/%E5%88%A9%E7%94%A8%E5%AE%9D%E5%A1%94%E9%9D%A2%E6%9D%BF%E5%AE%9E%E7%8E%B0%E9%98%BF%E9%87%8C%E4%BA%91DDNS%E6%9B%B4%E6%96%B0/</link>
+      <description>
+        <![CDATA[<p>N1 刷了 Armbian 装了宝塔，跑着 NextCloud 和 Cloudreve，靠 IPv6 从外网访问。为了个 DDNS 专门跑 Docker 太浪费，直接用宝塔的计划任务执行脚本就行。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/DDNS/">DDNS</category>
+      <category domain="https://189.cloudns.org/tags/%E5%AE%9D%E5%A1%94/">宝塔</category>
+      <category domain="https://189.cloudns.org/tags/%E5%9F%9F%E5%90%8D%E8%A7%A3%E6%9E%90/">域名解析</category>
+      <category domain="https://189.cloudns.org/tags/%E9%98%BF%E9%87%8C%E4%BA%91/">阿里云</category>
+      <pubDate>Sat, 03 Oct 2020 15:23:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>N1刷入Armbian后换软件源、安装Docker并提速</title>
+      <link>https://189.cloudns.org/2020/10/03/N1%E5%88%B7%E5%85%A5Armbian%E5%90%8E%E6%8D%A2%E8%BD%AF%E4%BB%B6%E6%BA%90%E3%80%81%E5%AE%89%E8%A3%85Docker%E5%B9%B6%E6%8F%90%E9%80%9F/</link>
+      <description>
+        <![CDATA[<p>N1 刷完 Armbian，用国外源装软件经常卡住甚至中断。换成国内源之后下载速度能快一大截，再装个 Docker，这台小盒子就能干不少活了。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E7%9B%92%E5%AD%90%E4%B8%8E%E5%BD%B1%E9%9F%B3/">盒子与影音</category>
+      <category domain="https://189.cloudns.org/tags/Armbian/">Armbian</category>
+      <category domain="https://189.cloudns.org/tags/Docker/">Docker</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <category domain="https://189.cloudns.org/tags/%E6%8D%A2%E6%BA%90/">换源</category>
+      <pubDate>Sat, 03 Oct 2020 15:13:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>n1 Armbian CloudFlare DDNS IPV6</title>
+      <link>https://189.cloudns.org/2020/10/03/n1-Armbian-CloudFlare-DDNS-IPV6/</link>
+      <description>
+        <![CDATA[<p>N1 刷了 Armbian 想从外网访问，没公网 IP 就得靠 frp 这类工具打洞。有公网的话直接上 DDNS 更简单，我用的是 Cloudflare，一个脚本加定时任务就够。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
+      <category domain="https://189.cloudns.org/tags/DDNS/">DDNS</category>
+      <category domain="https://189.cloudns.org/tags/Armbian/">Armbian</category>
+      <category domain="https://189.cloudns.org/tags/N1/">N1</category>
+      <category domain="https://189.cloudns.org/tags/Cloudflare/">Cloudflare</category>
+      <category domain="https://189.cloudns.org/tags/IPv6/">IPv6</category>
+      <pubDate>Sat, 03 Oct 2020 15:04:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

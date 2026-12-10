@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"189.cloudns.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":true,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta property="og:type" content="article">
+<meta property="og:title" content="7ghost 反向代理神器">
+<meta property="og:url" content="https://189.cloudns.org/2020/11/26/7ghost-%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86%E7%A5%9E%E5%99%A8/index.html">
+<meta property="og:site_name" content="老王笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2020-11-25T19:53:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T15:55:24.010Z">
+<meta property="article:author" content="老王笔记">
+<meta property="article:tag" content="7ghost">
+<meta property="article:tag" content="反向代理">
+<meta property="article:tag" content="建站">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://189.cloudns.org/2020/11/26/7ghost-%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86%E7%A5%9E%E5%99%A8/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://189.cloudns.org/2020/11/26/7ghost-%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86%E7%A5%9E%E5%99%A8/","path":"2020/11/26/7ghost-反向代理神器/","title":"7ghost 反向代理神器"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>7ghost 反向代理神器 | 老王笔记</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/rss2.xml" title="老王笔记" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">老王笔记</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/rss2.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%83%E4%BB%A3%E7%90%86%E7%9A%84%E5%85%B6%E5%AE%9E%E5%8F%AA%E6%98%AF-HTML"><span class="nav-number">1.</span> <span class="nav-text">它代理的其实只是 HTML</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A3%85%E4%B9%8B%E5%89%8D%E5%85%88%E5%A4%87%E9%BD%90%E8%BF%99%E5%87%A0%E6%A0%B7"><span class="nav-number">2.</span> <span class="nav-text">装之前先备齐这几样</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E7%9A%84%E5%A4%A7%E6%A6%82%E6%B5%81%E7%A8%8B"><span class="nav-number">3.</span> <span class="nav-text">部署的大概流程</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%93%E4%B8%8D%E5%BC%80%E7%9A%84%E6%97%B6%E5%80%99%E6%8C%89%E8%BF%99%E4%B8%AA%E9%A1%BA%E5%BA%8F%E6%9F%A5"><span class="nav-number">4.</span> <span class="nav-text">打不开的时候按这个顺序查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%A0%E4%B8%AA%E5%9D%91%EF%BC%8C%E6%8F%90%E5%89%8D%E8%AF%B4"><span class="nav-number">5.</span> <span class="nav-text">几个坑，提前说</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%8E%B0%E5%9C%A8%E6%88%91%E8%BF%98%E7%94%A8%E4%B8%8D%E7%94%A8%E5%AE%83"><span class="nav-number">6.</span> <span class="nav-text">现在我还用不用它</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">老王笔记</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">76</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">147</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://189.cloudns.org/2020/11/26/7ghost-%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86%E7%A5%9E%E5%99%A8/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="老王笔记">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="老王笔记">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="7ghost 反向代理神器 | 老王笔记">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          7ghost 反向代理神器
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2020-11-26 03:53:00" itemprop="dateCreated datePublished" datetime="2020-11-26T03:53:00+08:00">2020-11-26</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/" itemprop="url" rel="index"><span itemprop="name">VPS 与服务器</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><hr>
+<span id="more"></span>
+
+<p>最近又翻到个老东西，7ghost。PHP 写的网站反向代理程序，装在一台有 PHP 的机器上，填个目标站，它就去抓页面、改链接、吐给你的访客。原理不复杂：服务端用 curl 把目标页拉下来，把 HTML 里的地址替换成自己的域名，再输出。</p>
+<p>我用它干过两件事。一件是给国外访问慢的站做中转，另一件是给没备案的小站套个自己的域名。原文说的“国外速度较慢的小鸡”，讲的就是这个用法。</p>
+<h2 id="它代理的其实只是-HTML"><a href="#它代理的其实只是-HTML" class="headerlink" title="它代理的其实只是 HTML"></a>它代理的其实只是 HTML</h2><p>这点得先说清楚，不然装完容易失望。7ghost 抓的是页面文本，图片、CSS、JS 要不要转发，看你怎么配。默认规则下相对路径经常挂，页面能出来，样式全丢，白底黑字一片。这是最常见的翻车点。</p>
+<p>所以别指望它是个全能 CDN。它更像个“文本中转站”，适合内容型站点，博客、文档、资讯页都行。重前端、大量接口请求的站，反代完大概率一堆报错。</p>
+<h2 id="装之前先备齐这几样"><a href="#装之前先备齐这几样" class="headerlink" title="装之前先备齐这几样"></a>装之前先备齐这几样</h2><ul>
+<li>一台能跑 PHP 的机器，PHP 7.2 以上，curl 扩展必须有</li>
+<li>nginx 或者 apache，伪静态能开</li>
+<li>一个解析好的域名，有条件就上 SSL</li>
+<li>目标站的地址，最好先自己访问一遍确认没被墙</li>
+</ul>
+<p>环境装起来不难，Debian 系一条命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">apt update</span><br><span class="line">apt install -y nginx php-fpm php-curl</span><br></pre></td></tr></table></figure>
+
+<p>装完 <code>systemctl status nginx</code> 和 <code>systemctl status php7.4-fpm</code> 都看一眼，两个都 running 再往下走。PHP 版本号按你系统实际的来，8.x 的机器就把 7.4 换掉。</p>
+<h2 id="部署的大概流程"><a href="#部署的大概流程" class="headerlink" title="部署的大概流程"></a>部署的大概流程</h2><p>程序解压到站点根目录，nginx 的 <code>root</code> 指过去。php-fpm 的 socket 路径要和 nginx 配置里写的一致，不一致就是 502。伪静态规则照程序自带的抄，别自己发挥。浏览器打开域名，进后台填目标站地址，保存，刷新首页。</p>
+<p>这里有个细节，很多人卡住：nginx 里 <code>location ~ \.php$</code> 那段如果被注释了，PHP 根本不执行，你只会看到源码或者空白。装完先放个 <code>phpinfo()</code> 试一下，能出页面再谈反代。</p>
+<h2 id="打不开的时候按这个顺序查"><a href="#打不开的时候按这个顺序查" class="headerlink" title="打不开的时候按这个顺序查"></a>打不开的时候按这个顺序查</h2><ul>
+<li><strong>502</strong>：php-fpm 没起来，或者 socket 路径写错。<code>systemctl status php7.4-fpm</code> 看报错</li>
+<li><strong>页面全白</strong>：curl 扩展没装。<code>php -m | grep curl</code> 应该能出一行</li>
+<li><strong>只有文字没有样式</strong>：目标站用了绝对路径或 CDN，得在替换规则里补上</li>
+<li><strong>登录不上</strong>：Cookie 的 domain 还是原站的，要改写成你自己的域名</li>
+<li><strong>表单提交失败</strong>：有些程序只处理 GET，POST 直接丢</li>
+</ul>
+<h2 id="几个坑，提前说"><a href="#几个坑，提前说" class="headerlink" title="几个坑，提前说"></a>几个坑，提前说</h2><p>目标站有防盗链或者风控的，你的服务器 IP 很快会被拉黑，表现是突然 403 或者要验证码。流量全走你机器，带宽和流量费自己扛，别反代视频站。反代别人的站，版权和合规自己判断，这个我不替谁拿主意。</p>
+<p>程序年头久了，PHP 8 上跑不一定顺，有条件就给它单独一个 PHP 7.x 的池子。</p>
+<h2 id="现在我还用不用它"><a href="#现在我还用不用它" class="headerlink" title="现在我还用不用它"></a>现在我还用不用它</h2><p>多数时候不用了。同样的活，nginx 一行 <code>proxy_pass</code> 就够，还不过 PHP 这一层，快得多也稳得多。7ghost 还值得用的场景是：你手上只有虚拟主机，没有 nginx 配置权，只能放 PHP 文件。这种时候它确实好使，能干的活比想象中多。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/7ghost/" rel="tag"># 7ghost</a>
+              <a href="/tags/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/" rel="tag"># 反向代理</a>
+              <a href="/tags/%E5%BB%BA%E7%AB%99/" rel="tag"># 建站</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2020/10/22/Linux-%E6%A0%BC%E5%BC%8F%E5%8C%96%E7%A1%AC%E7%9B%98%E3%80%81%E5%88%86%E5%8C%BA/" rel="prev" title="Linux 格式化硬盘、分区">
+                  <i class="fa fa-angle-left"></i> Linux 格式化硬盘、分区
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2020/11/26/Arm-Linux%E4%BA%8C%E8%BF%9B%E5%88%B6%E7%A8%8B%E5%BA%8F%E5%90%88%E9%9B%86/" rel="next" title="Arm Linux二进制程序合集">
+                  Arm Linux二进制程序合集 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">老王笔记</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

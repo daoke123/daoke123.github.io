@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"189.cloudns.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":true,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta property="og:type" content="article">
+<meta property="og:title" content="bbr加速脚本合集">
+<meta property="og:url" content="https://189.cloudns.org/2020/12/14/bbr%E5%8A%A0%E9%80%9F%E8%84%9A%E6%9C%AC%E5%90%88%E9%9B%86/index.html">
+<meta property="og:site_name" content="老王笔记">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2020-12-14T14:21:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T15:55:19.230Z">
+<meta property="article:author" content="老王笔记">
+<meta property="article:tag" content="BBR">
+<meta property="article:tag" content="一键脚本">
+<meta property="article:tag" content="加速">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://189.cloudns.org/2020/12/14/bbr%E5%8A%A0%E9%80%9F%E8%84%9A%E6%9C%AC%E5%90%88%E9%9B%86/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://189.cloudns.org/2020/12/14/bbr%E5%8A%A0%E9%80%9F%E8%84%9A%E6%9C%AC%E5%90%88%E9%9B%86/","path":"2020/12/14/bbr加速脚本合集/","title":"bbr加速脚本合集"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>bbr加速脚本合集 | 老王笔记</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/rss2.xml" title="老王笔记" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">老王笔记</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/rss2.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E7%9C%8B%E5%86%85%E6%A0%B8%E5%A4%9F%E4%B8%8D%E5%A4%9F"><span class="nav-number">1.</span> <span class="nav-text">先看内核够不够</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%89%8B%E5%8A%A8%E5%BC%80%EF%BC%8C%E5%9B%9B%E8%A1%8C%E9%85%8D%E7%BD%AE"><span class="nav-number">2.</span> <span class="nav-text">手动开，四行配置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%84%9A%E6%9C%AC%E9%87%8C%E8%BF%98%E5%88%86%E4%BB%80%E4%B9%88%E5%8E%9F%E7%89%88%E3%80%81%E9%AD%94%E6%94%B9%E7%89%88"><span class="nav-number">3.</span> <span class="nav-text">为什么脚本里还分什么原版、魔改版</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%80%E4%B8%8D%E8%B5%B7%E6%9D%A5%E7%9A%84%E6%83%85%E5%86%B5"><span class="nav-number">4.</span> <span class="nav-text">开不起来的情况</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AF%B4%E5%8F%A5%E5%AE%9E%E8%AF%9D"><span class="nav-number">5.</span> <span class="nav-text">说句实话</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">老王笔记</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">76</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">147</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://189.cloudns.org/2020/12/14/bbr%E5%8A%A0%E9%80%9F%E8%84%9A%E6%9C%AC%E5%90%88%E9%9B%86/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="老王笔记">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="老王笔记">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="bbr加速脚本合集 | 老王笔记">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          bbr加速脚本合集
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2020-12-14 22:21:00" itemprop="dateCreated datePublished" datetime="2020-12-14T22:21:00+08:00">2020-12-14</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/" itemprop="url" rel="index"><span itemprop="name">脚本与备忘</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><hr>
+<span id="more"></span>
+
+<p>这篇原来只贴了一行 <code>wget</code>，拉的是 chiakge 的 Linux-NetSpeed 一键脚本。那个仓库早就没了，现在拉下来是 404 或者一个空文件，脚本本身已经失效，所以我把它删了。同类的一键脚本这几年也陆续失效，有的作者直接删库，有的还在但内核版本对不上。</p>
+<p>与其到处找能用的脚本，不如自己改两行 sysctl。BBR 这东西说到底就是内核里的一个拥塞控制算法，开它不需要脚本，也不需要重启机器。</p>
+<h2 id="先看内核够不够"><a href="#先看内核够不够" class="headerlink" title="先看内核够不够"></a>先看内核够不够</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">uname</span> -r</span><br></pre></td></tr></table></figure>
+
+<p>输出 4.9 以上才有 BBR。4.9 到 4.13 之间是初版，能用但不如后来的稳。5.4、5.10 这些长期支持版内核都自带，Debian 10 以后、Ubuntu 18.04 以后默认就在这个范围里。</p>
+<p>再看一眼当前可用的算法：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sysctl net.ipv4.tcp_available_congestion_control</span><br></pre></td></tr></table></figure>
+
+<p>如果输出里能看到 <code>bbr</code>，说明模块在，直接配置就行。看不到也别急，先加载：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">modprobe tcp_bbr</span><br><span class="line">lsmod | grep bbr</span><br></pre></td></tr></table></figure>
+
+<p><code>lsmod</code> 能列出来就说明加载成功了。</p>
+<h2 id="手动开，四行配置"><a href="#手动开，四行配置" class="headerlink" title="手动开，四行配置"></a>手动开，四行配置</h2><p>编辑 <code>/etc/sysctl.conf</code>，文件末尾加上：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">net.core.default_qdisc=fq</span><br><span class="line">net.ipv4.tcp_congestion_control=bbr</span><br></pre></td></tr></table></figure>
+
+<p>保存，然后让它生效：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sysctl -p</span><br></pre></td></tr></table></figure>
+
+<p>再验证一次：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sysctl net.ipv4.tcp_congestion_control</span><br></pre></td></tr></table></figure>
+
+<p>输出是 <code>net.ipv4.tcp_congestion_control = bbr</code> 就成了。这个过程不用重启，对已经在跑的连接也没影响，新连接会走 BBR。</p>
+<p><code>fq</code> 是配套的队列规则，和 BBR 一起用效果最好。有些教程让人改成 <code>fq_codel</code>，也能跑，但我这边测下来差别不大，按默认的 <code>fq</code> 来就行。</p>
+<h2 id="为什么脚本里还分什么原版、魔改版"><a href="#为什么脚本里还分什么原版、魔改版" class="headerlink" title="为什么脚本里还分什么原版、魔改版"></a>为什么脚本里还分什么原版、魔改版</h2><p>那些脚本干的事，无非是把上面几行写进文件，再顺手装个新内核。所谓 BBR plus、魔改版，是有人改了内核里的算法参数，激进一点，抢带宽更凶。单机自用看不出区别，同一台母鸡上邻居多的时候，魔改版容易把别人挤死，也容易把自己挤进黑洞。</p>
+<p>我现在的做法很简单：系统自带内核能开 BBR 就开，不折腾内核。要换内核也只换发行版官方源里的，别用来源不明的 deb 包。</p>
+<h2 id="开不起来的情况"><a href="#开不起来的情况" class="headerlink" title="开不起来的情况"></a>开不起来的情况</h2><p><strong>OpenVZ 架构开不了。</strong> 这类机器共享宿主内核，<code>modprobe</code> 会报错。查一下虚拟化类型：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">systemctl status systemd-detect-virt</span><br></pre></td></tr></table></figure>
+
+<p>或者直接 <code>virt-what</code>。输出 openvz、lxc 的基本没戏，KVM 才行。</p>
+<p><strong>内核版本够但没 bbr 模块。</strong> 少数精简内核把模块裁了，只能换内核，没别的办法。</p>
+<p><strong>设了但不生效。</strong> 多半是 <code>/etc/sysctl.conf</code> 里前面还有一行同名的配置，后写的覆盖不了先写的。<code>grep congestion /etc/sysctl.conf</code> 看一眼，重复的删掉。</p>
+<h2 id="说句实话"><a href="#说句实话" class="headerlink" title="说句实话"></a>说句实话</h2><p>BBR 治的是丢包，不是治带宽。线路本身绕路、晚高峰被限速，开了也没用，顶多让 TCP 别那么怂。指望它把 100M 变 500M 的，会失望。</p>
+<p>真要提速，先看路由，再看对端，算法排在这两样后面。我那台小鸡开 BBR 前后测速差 20% 左右，仅此而已。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E5%8A%A0%E9%80%9F/" rel="tag"># 加速</a>
+              <a href="/tags/BBR/" rel="tag"># BBR</a>
+              <a href="/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/" rel="tag"># 一键脚本</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2020/12/14/speedtest-x/" rel="prev" title="speedtest-x">
+                  <i class="fa fa-angle-left"></i> speedtest-x
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2020/12/17/Linux-VPS%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4%E9%9B%86%E5%90%88%E5%A4%87%E5%BF%98%E5%BD%95/" rel="next" title="Linux VPS常用命令集合备忘录">
+                  Linux VPS常用命令集合备忘录 <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">老王笔记</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"189.cloudns.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":true,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="一键DD脚本">
+<meta property="og:url" content="https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/index.html">
+<meta property="og:site_name" content="老王笔记">
+<meta property="og:description" content="DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2021-04-04T17:02:00.000Z">
+<meta property="article:modified_time" content="2026-12-10T16:41:27.482Z">
+<meta property="article:author" content="老王笔记">
+<meta property="article:tag" content="DD">
+<meta property="article:tag" content="一键脚本">
+<meta property="article:tag" content="重装系统">
+<meta name="twitter:card" content="summary">
+
+
+<link rel="canonical" href="https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/","path":"2021/04/05/一键DD脚本/","title":"一键DD脚本"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>一键DD脚本 | 老王笔记</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/medium-zoom/1.1.0/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pangu/7.2.1/pangu.umd.js" integrity="sha256-kRsxecBnwG6mULFPe2E6UKnNm8XfDOuDwCOprjLZuX8=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+
+
+  
+
+
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+<link rel="alternate" href="/rss2.xml" title="老王笔记" type="application/rss+xml">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-search popup-trigger" aria-label="搜索" role="button">
+      <i class="fa fa-search fa-fw fa-lg"></i>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">老王笔记</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-toggle" aria-label="切换导航栏" role="button">
+      <i class="fa fa-ellipsis fa-fw fa-lg"></i>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/rss2.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  
+  <template id="search-popup-template"><div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div></template>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%A3%85%E5%89%8D%E7%BD%AE%E7%BB%84%E4%BB%B6"><span class="nav-number">1.</span> <span class="nav-text">装前置组件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B7%91%E8%84%9A%E6%9C%AC"><span class="nav-number">2.</span> <span class="nav-text">跑脚本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DD-%E5%AE%89%E8%A3%85%E7%95%8C%E9%9D%A2"><span class="nav-number">3.</span> <span class="nav-text">DD 安装界面</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E5%9D%91"><span class="nav-number">4.</span> <span class="nav-text">一个坑</span></a></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">老王笔记</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">76</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">5</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">147</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.gif">
+      <meta itemprop="name" content="老王笔记">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="老王笔记">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="一键DD脚本 | 老王笔记">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          一键DD脚本
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2021-04-05 01:02:00" itemprop="dateCreated datePublished" datetime="2021-04-05T01:02:00+08:00">2021-04-05</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/" itemprop="url" rel="index"><span itemprop="name">VPS 与服务器</span></a>
+        </span>
+    </span>
+
+  
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。</p>
+<span id="more"></span>
+
+<p>更新记录：20210127 换了部分 Windows 镜像，20210109 加了 Ubuntu 20.04，20200708 开始对国内主机自动用国内镜像源。</p>
+<h2 id="装前置组件"><a href="#装前置组件" class="headerlink" title="装前置组件"></a>装前置组件</h2><p>Debian&#x2F;Ubuntu：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apt-get install -y xz-utils openssl gawk file wget screen &amp;&amp; screen -S os</span><br></pre></td></tr></table></figure>
+
+<p>RedHat&#x2F;CentOS：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yum install -y xz openssl gawk file glibc-common wget screen &amp;&amp; screen -S os</span><br></pre></td></tr></table></figure>
+
+<p>DD 过程会断网重启，放 screen 里跑最稳，断了也能 <code>screen -r os</code> 回来看进度。</p>
+<p>装之前把缓存刷一下，脚本下载失败多半是源的问题：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yum makecache &amp;&amp; yum update -y     <span class="comment"># CentOS</span></span><br><span class="line">apt update -y &amp;&amp; apt dist-upgrade -y  <span class="comment"># Debian/Ubuntu</span></span><br></pre></td></tr></table></figure>
+
+<h2 id="跑脚本"><a href="#跑脚本" class="headerlink" title="跑脚本"></a>跑脚本</h2><p>原文的 <code>git.io/betags</code> 短链已经失效了（git.io 在 2022 年关停），别再照着抄。这类脚本现在直接从作者仓库拿，或者用萌咖那套 <code>InstallNET.sh</code>，思路一样：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --no-check-certificate -O AutoReinstall.sh 脚本地址 &amp;&amp; <span class="built_in">chmod</span> a+x AutoReinstall.sh &amp;&amp; bash AutoReinstall.sh</span><br></pre></td></tr></table></figure>
+
+<p>国内主机可能拉不到 raw.githubusercontent.com，改 hosts 再试：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;199.232.68.133 raw.githubusercontent.com&quot;</span> &gt;&gt; /etc/hosts</span><br></pre></td></tr></table></figure>
+
+<h2 id="DD-安装界面"><a href="#DD-安装界面" class="headerlink" title="DD 安装界面"></a>DD 安装界面</h2><p>跑起来先问要不要 DD，输入 Y 确认后主机自动获取 IP，输 N 就自己填。选 N 时脚本会检测当前 IP，对了按 Y 用，不对按 N 手填。</p>
+<p>然后选系统，输入编号，99 是自定义镜像。默认密码不是自己设的，介意的话用自定义镜像。</p>
+<p>22 合 1 的编号和默认密码：</p>
+<table>
+<thead>
+<tr>
+<th align="left">编号</th>
+<th align="left">系统</th>
+<th align="left">默认密码</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">1</td>
+<td align="left">CentOS 7.7（关了防火墙和 SELinux）</td>
+<td align="left">Pwd@CentOS</td>
+</tr>
+<tr>
+<td align="left">2</td>
+<td align="left">CentOS 7</td>
+<td align="left">cxthhhhh.com</td>
+</tr>
+<tr>
+<td align="left">3</td>
+<td align="left">CentOS 8</td>
+<td align="left">cxthhhhh.com</td>
+</tr>
+<tr>
+<td align="left">4</td>
+<td align="left">CentOS 6</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">5</td>
+<td align="left">Debian 10</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">6</td>
+<td align="left">Debian 9</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">7</td>
+<td align="left">Debian 8</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">8</td>
+<td align="left">Debian 7</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">9</td>
+<td align="left">Ubuntu 20.04</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">10</td>
+<td align="left">Ubuntu 18.04</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">11</td>
+<td align="left">Ubuntu 16.04</td>
+<td align="left">Minijer.com</td>
+</tr>
+<tr>
+<td align="left">12</td>
+<td align="left">Windows Server 2019</td>
+<td align="left">cxthhhhh.com</td>
+</tr>
+<tr>
+<td align="left">13</td>
+<td align="left">Windows Server 2016</td>
+<td align="left">cxthhhhh.com</td>
+</tr>
+<tr>
+<td align="left">14</td>
+<td align="left">Windows Server 2012</td>
+<td align="left">cxthhhhh.com</td>
+</tr>
+<tr>
+<td align="left">15</td>
+<td align="left">Windows Server 2012 Lite</td>
+<td align="left">nat.ee</td>
+</tr>
+<tr>
+<td align="left">16</td>
+<td align="left">Windows Server 2008</td>
+<td align="left">cxthhhhh.com</td>
+</tr>
+<tr>
+<td align="left">17</td>
+<td align="left">Windows Server 2008 Lite</td>
+<td align="left">nat.ee</td>
+</tr>
+<tr>
+<td align="left">18</td>
+<td align="left">Windows Server 2003</td>
+<td align="left">Linode</td>
+</tr>
+<tr>
+<td align="left">19</td>
+<td align="left">Windows Server 2003 Lite</td>
+<td align="left">WinSrv2003x86-Chinese</td>
+</tr>
+<tr>
+<td align="left">20</td>
+<td align="left">Windows 10 LTSC Lite</td>
+<td align="left"><a target="_blank" rel="noopener" href="http://www.nat.ee/">www.nat.ee</a></td>
+</tr>
+<tr>
+<td align="left">21</td>
+<td align="left">Windows 7 x86 Lite</td>
+<td align="left">Windows7x86-Chinese</td>
+</tr>
+<tr>
+<td align="left">22</td>
+<td align="left">Windows 7 Ent Lite</td>
+<td align="left">nat.ee</td>
+</tr>
+<tr>
+<td align="left">99</td>
+<td align="left">自定义镜像</td>
+<td align="left">自己设</td>
+</tr>
+</tbody></table>
+<p>装完第一件事改密码，这些密码网上都挂着，不改等于裸奔。</p>
+<h2 id="一个坑"><a href="#一个坑" class="headerlink" title="一个坑"></a>一个坑</h2><p>谷歌云原版系统上 DD，自动获取的子网掩码可能是 255.255.255.255，装完直接离线。遇到这种就在提示输网络配置时手填正确的，比如 255.255.255.0。</p>
+<p>脚本和系统镜像都是网上收集的，用之前自己掂量，重要机器别拿来做实验。感谢 Vicer、cxt、hiCasper 这些写脚本的大佬，站长只是搬运工。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/DD/" rel="tag"># DD</a>
+              <a href="/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/" rel="tag"># 重装系统</a>
+              <a href="/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/" rel="tag"># 一键脚本</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2021/02/27/n1%E7%94%A8%E7%9A%84mini-docker-openwrt/" rel="prev" title="n1用的mini docker openwrt">
+                  <i class="fa fa-angle-left"></i> n1用的mini docker openwrt
+                </a>
+            </div>
+            <div class="post-nav-item">
+                <a href="/2021/04/05/MoeClub.org%E8%90%8C%E5%92%96%E4%B8%80%E9%94%AE%E7%BD%91%E7%BB%9C%E9%87%8D%E8%A3%85%E6%AD%A3%E5%BC%8F%E6%94%AF%E6%8C%81-Oracle%E7%94%B2%E9%AA%A8%E6%96%87%E4%BA%9A%E9%A9%AC%E9%80%8AAmazon/" rel="next" title="MoeClub.org萌咖一键网络重装正式支持 Oracle&#x2F;甲骨文&#x2F;亚马逊Amazon">
+                  MoeClub.org萌咖一键网络重装正式支持 Oracle/甲骨文/亚马逊Amazon <i class="fa fa-angle-right"></i>
+                </a>
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">老王笔记</span>
+  </div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+
+</body>
+</html>
