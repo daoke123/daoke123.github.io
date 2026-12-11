@@ -5,9 +5,24 @@
     <link>https://189.cloudns.org/</link>
     <language>zh-CN</language>
     <copyright>All rights reserved 2026, 老王笔记</copyright>
-    <lastBuildDate>Thu, 10 Dec 2026 15:47:15 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 23:58:44 GMT</lastBuildDate>
     <generator>Hexo</generator>
     <atom:link href="https://189.cloudns.org/rss2.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>用 GitHub 部署 Hexo 博客：发布、备份、恢复</title>
+      <link>https://189.cloudns.org/2026/12/11/%E7%94%A8-GitHub-%E9%83%A8%E7%BD%B2-Hexo-%E5%8D%9A%E5%AE%A2-%E5%8F%91%E5%B8%83%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D/</link>
+      <description>
+        <![CDATA[<p>Hexo 搭博客这事，源码放本地，生成的静态页推到 GitHub Pages，两条线互不干扰。我这套跑了几年，中间搬过一次机器，踩过的坑攒一篇。</p>]]>
+      </description>
+      <author>老王笔记</author>
+      <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
+      <category domain="https://189.cloudns.org/tags/Hexo/">Hexo</category>
+      <category domain="https://189.cloudns.org/tags/%E5%A4%87%E4%BB%BD/">备份</category>
+      <category domain="https://189.cloudns.org/tags/GitHub/">GitHub</category>
+      <category domain="https://189.cloudns.org/tags/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">博客搭建</category>
+      <category domain="https://189.cloudns.org/tags/GitHub-Pages/">GitHub Pages</category>
+      <pubDate>Fri, 11 Dec 2026 02:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>frpc 内网穿透使用教程</title>
       <link>https://189.cloudns.org/2026/04/01/frpc-%E5%86%85%E7%BD%91%E7%A9%BF%E9%80%8F%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/</link>

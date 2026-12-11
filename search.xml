@@ -3752,4 +3752,135 @@
         <tag>IPv6</tag>
       </tags>
   </entry>
+  <entry>
+    <title>用 GitHub 部署 Hexo 博客：发布、备份、恢复</title>
+    <url>/2026/12/11/%E7%94%A8-GitHub-%E9%83%A8%E7%BD%B2-Hexo-%E5%8D%9A%E5%AE%A2-%E5%8F%91%E5%B8%83%E5%A4%87%E4%BB%BD%E6%81%A2%E5%A4%8D/</url>
+    <content><![CDATA[<p>Hexo 搭博客这事，源码放本地，生成的静态页推到 GitHub Pages，两条线互不干扰。我这套跑了几年，中间搬过一次机器，踩过的坑攒一篇。</p>
+<span id="more"></span>
+
+<p>先说清楚两个仓库分别干什么，别搞混：</p>
+<ul>
+<li><strong>daoke123.github.io</strong>：公开仓，GitHub Pages 从它的 main 分支取页面，也就是线上博客</li>
+<li><strong>daoke123&#x2F;hexo</strong>：私有仓，只放源码和配置，node_modules、public 都不进</li>
+</ul>
+<p>一开始我只有一个仓库，源码和生成结果混着推，后来发现 GitHub Actions 或者换机器时各种别扭，才拆成两个。</p>
+<h2 id="装环境"><a href="#装环境" class="headerlink" title="装环境"></a>装环境</h2><p>Node.js 得有，Hexo 本体就是个 npm 包：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install -g hexo-cli</span><br></pre></td></tr></table></figure>
+
+<p>进项目目录装依赖：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install</span><br></pre></td></tr></table></figure>
+
+<p><code>package.json</code> 里写明了依赖版本，换机器时不用重新想装什么，npm 会照着 lock 文件还原。</p>
+<h2 id="本地预览"><a href="#本地预览" class="headerlink" title="本地预览"></a>本地预览</h2><p>改文章、换主题、调配置，先在本地看效果：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node node_modules/.bin/hexo server -p 4000 -i 0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p><code>-p</code> 是端口，<code>-i 0.0.0.0</code> 让局域网里别的设备也能访问，手机上直接开 <code>http://电脑IP:4000</code> 就行。</p>
+<p>Hexo 有缓存，改了配置或者主题文件没生效，执行一下：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node node_modules/.bin/hexo clean</span><br></pre></td></tr></table></figure>
+
+<p>这一步会删掉 <code>db.json</code> 和 <code>public/</code>，重新生成会慢几秒，但能避免一堆玄学问题。</p>
+<h2 id="发布到-GitHub-Pages"><a href="#发布到-GitHub-Pages" class="headerlink" title="发布到 GitHub Pages"></a>发布到 GitHub Pages</h2><p>生成静态文件并推送：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node node_modules/.bin/hexo generate</span><br><span class="line">node node_modules/.bin/hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p>其实 <code>hexo deploy</code> 之前会自动生成一次，分开写只是习惯，看着清楚。</p>
+<p>推完之后 GitHub Pages 会自动构建，等一两分钟刷新域名就能看到。可以在仓库的 Actions 或者 Pages 设置里看构建状态。</p>
+<h3 id="部署插件要写进依赖"><a href="#部署插件要写进依赖" class="headerlink" title="部署插件要写进依赖"></a>部署插件要写进依赖</h3><p>这里我栽过一次跟头。<code>hexo-deployer-git</code> 装在 node_modules 里但没写进 <code>package.json</code>，换机器之后 <code>hexo deploy</code> 直接报 <code>Deployer not found: git</code>。</p>
+<p>装的时候加 <code>--save</code>：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npm install hexo-deployer-git --save</span><br></pre></td></tr></table></figure>
+
+<p>Hexo 靠 <code>package.json</code> 加载插件，没声明的插件在别的机器上等于不存在。</p>
+<h3 id="部署配置"><a href="#部署配置" class="headerlink" title="部署配置"></a>部署配置</h3><p><code>_config.yml</code> 里这段：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">deploy:</span></span><br><span class="line">  <span class="attr">type:</span> <span class="string">git</span></span><br><span class="line">  <span class="attr">repo:</span> <span class="string">https://github.com/daoke123/daoke123.github.io.git</span></span><br><span class="line">  <span class="attr">branch:</span> <span class="string">main</span></span><br><span class="line">  <span class="attr">message:</span> <span class="string">&#x27;Site updated: &#123;&#123; now(&quot;yyyy-MM-dd HH:mm&quot;) &#125;&#125;&#x27;</span></span><br></pre></td></tr></table></figure>
+
+<p>仓库地址是干净的，不带 token。token 单独放：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global credential.helper store</span><br></pre></td></tr></table></figure>
+
+<p>然后把凭据写进 <code>~/.git-credentials</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">https://用户名:你的token@github.com</span><br></pre></td></tr></table></figure>
+
+<p>文件权限设成 600：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">chmod</span> 600 ~/.git-credentials</span><br></pre></td></tr></table></figure>
+
+<p>这样配置文件、备份包里都不会出现明文 token，git 该用的时候自己去取。</p>
+<h3 id="token-要什么权限"><a href="#token-要什么权限" class="headerlink" title="token 要什么权限"></a>token 要什么权限</h3><p>发布只需要一条：这个 token 对目标仓库有 push 权限。</p>
+<table>
+<thead>
+<tr>
+<th align="left">token 类型</th>
+<th align="left">勾什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left">经典 token</td>
+<td align="left">公开仓库 <code>public_repo</code>，私有仓库 <code>repo</code></td>
+</tr>
+<tr>
+<td align="left">细粒度 token</td>
+<td align="left">只选目标仓库，Contents 给 Read and write</td>
+</tr>
+</tbody></table>
+<p>我用的细粒度，只授权一个仓库，Contents 读写，其他权限全空。万一泄露了影响面也小。</p>
+<p>细粒度 token 填进凭据文件时，<strong>前面必须带用户名</strong>，只写 token 会认证失败。</p>
+<h3 id="提交信息的时间格式"><a href="#提交信息的时间格式" class="headerlink" title="提交信息的时间格式"></a>提交信息的时间格式</h3><p><code>message</code> 那行里的 <code>&#123;&#123; now(&quot;yyyy-MM-dd HH:mm&quot;) &#125;&#125;</code> 用的是 Luxon 格式，不是 Moment。</p>
+<p>我最早照着网上的教程写 <code>YYYY-MM-DD HH:mm:ss</code>，结果推上去的提交信息是 <code>Site updated: YYYY-12-Dec 11, 2026 02:19:50</code>，年份和日期全是乱的。改成小写 <code>yyyy-MM-dd</code> 才正常。</p>
+<h2 id="自定义域名"><a href="#自定义域名" class="headerlink" title="自定义域名"></a>自定义域名</h2><p>想用自己的域名，两个地方要配。</p>
+<p>源码里放个 <code>source/CNAME</code> 文件，内容就一行：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">189.cloudns.org</span><br></pre></td></tr></table></figure>
+
+<p>放在 <code>source/</code> 下，Hexo 每次生成都会把它复制到 <code>public/</code>，这样 deploy 推上去仓库里就有 CNAME 文件，GitHub Pages 才认这个域名。</p>
+<p>然后去域名服务商那里加一条 CNAME 记录，指向 <code>你的用户名.github.io</code>。</p>
+<p><code>_config.yml</code> 里的 <code>url</code> 也要一起改：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">url:</span> <span class="string">https://189.cloudns.org</span></span><br></pre></td></tr></table></figure>
+
+<p>我之前只加了 CNAME 文件，没动 <code>url</code>，结果页面里的 canonical 标签还是老域名，搜索引擎把两个域名当成不同站点，SEO 白白分散了。改完记得 <code>hexo clean</code> 重新生成。</p>
+<h2 id="备份源码"><a href="#备份源码" class="headerlink" title="备份源码"></a>备份源码</h2><p>源码仓里的操作就是普通 git：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">cd</span> 项目目录</span><br><span class="line">git add -A</span><br><span class="line">git commit -m <span class="string">&quot;备份：说明这次改了什么&quot;</span></span><br><span class="line">git push</span><br></pre></td></tr></table></figure>
+
+<p><code>.gitignore</code> 里排除了这些：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">node_modules/</span><br><span class="line">public/</span><br><span class="line">db.json</span><br><span class="line">.deploy*/</span><br><span class="line">blogInfoList.json</span><br></pre></td></tr></table></figure>
+
+<p><code>node_modules</code> 有几百兆，每次推都慢，而且版本由 <code>package-lock.json</code> 管着，删了也能装回来。<code>public</code> 和 <code>db.json</code> 是生成物，重新 <code>hexo generate</code> 就有。</p>
+<h3 id="换个地方继续写"><a href="#换个地方继续写" class="headerlink" title="换个地方继续写"></a>换个地方继续写</h3><p>比如出门带了台笔记本，或者手机上的 Ubuntu 环境：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/daoke123/hexo.git</span><br><span class="line"><span class="built_in">cd</span> hexo</span><br><span class="line">npm install</span><br><span class="line">node node_modules/.bin/hexo server -p 4000 -i 0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p><code>npm install</code> 会照 lock 文件装回同样的版本，主题、插件一个不差。</p>
+<p>这时候要注意一点：clone 私有仓要鉴权，凭据没配的话得先设好。</p>
+<h2 id="恢复"><a href="#恢复" class="headerlink" title="恢复"></a>恢复</h2><p>最坏的情况，硬盘坏了、本地全丢了，从备份仓重建：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/daoke123/hexo.git</span><br><span class="line"><span class="built_in">cd</span> hexo</span><br><span class="line">npm install</span><br></pre></td></tr></table></figure>
+
+<p>装完先本地跑一遍，看看文章和主题在不在：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node node_modules/.bin/hexo server -p 4000 -i 0.0.0.0</span><br></pre></td></tr></table></figure>
+
+<p>确认没问题再发布：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">node node_modules/.bin/hexo deploy</span><br></pre></td></tr></table></figure>
+
+<p><code>hexo deploy</code> 是强制推送到 <code>main</code>，会覆盖线上内容。所以推之前先确认本地生成的结果是对的，别把半成品推上去。</p>
+<h3 id="没装-git-凭据的情况"><a href="#没装-git-凭据的情况" class="headerlink" title="没装 git 凭据的情况"></a>没装 git 凭据的情况</h3><p>新环境没配 token，deploy 会提示要账号密码。GitHub 早就不能用密码推了，密码框里得填 token。</p>
+<p>配一次就行：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global credential.helper store</span><br></pre></td></tr></table></figure>
+
+<p>再手动推一次把凭据存下来，之后 deploy 不会再问。</p>
+<h2 id="几个我踩过的坑"><a href="#几个我踩过的坑" class="headerlink" title="几个我踩过的坑"></a>几个我踩过的坑</h2><p><strong>TLS 中断</strong>。推送到一半报 <code>GnuTLS recv error (-110)</code>，多半是网络不稳。调大缓冲、强制 HTTP&#x2F;1.1 能缓解：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git config --global http.postBuffer 524288000</span><br><span class="line">git config --global http.version HTTP/1.1</span><br></pre></td></tr></table></figure>
+
+<p><strong>旧 token 失效</strong>。token 有有效期，过期了 deploy 突然推不动。报 401 就是这个原因，去 GitHub 重新生成一个换掉。旧 token 记得吊销，别只是不用了。</p>
+<p><strong>改了 CNAME 没改 url</strong>。前面说过，canonical 标签会指错。</p>
+<p><strong>生成的页面缓存</strong>。改完样式感觉没变化，先 <code>hexo clean</code>，再考虑浏览器缓存。</p>
+<p><strong>忘了部署插件要声明</strong>。<code>hexo deploy</code> 报 Deployer not found，就是 <code>package.json</code> 里没写。</p>
+<h2 id="常用命令"><a href="#常用命令" class="headerlink" title="常用命令"></a>常用命令</h2><p>攒个清单，用的时候直接翻：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">hexo clean                              <span class="comment"># 清缓存</span></span><br><span class="line">hexo generate                           <span class="comment"># 生成静态文件</span></span><br><span class="line">hexo server -p 4000 -i 0.0.0.0          <span class="comment"># 本地预览</span></span><br><span class="line">hexo deploy                             <span class="comment"># 发布到 GitHub</span></span><br><span class="line">git add -A &amp;&amp; git commit -m <span class="string">&quot;说明&quot;</span> &amp;&amp; git push   <span class="comment"># 备份源码</span></span><br><span class="line">git <span class="built_in">clone</span> &lt;备份仓地址&gt; &amp;&amp; npm install    <span class="comment"># 恢复</span></span><br></pre></td></tr></table></figure>
+
+<p>这套跑熟了之后，日常就是改文章、generate、deploy，三步。源码备份隔段时间 push 一次，丢了也不慌。</p>
+]]></content>
+      <categories>
+        <category>脚本与备忘</category>
+      </categories>
+      <tags>
+        <tag>Hexo</tag>
+        <tag>备份</tag>
+        <tag>GitHub</tag>
+        <tag>博客搭建</tag>
+        <tag>GitHub Pages</tag>
+      </tags>
+  </entry>
 </search>
