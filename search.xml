@@ -526,29 +526,31 @@
     <title>vps常用一键脚本与命令</title>
     <url>/2022/11/10/vps%E5%B8%B8%E7%94%A8%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%91%BD%E4%BB%A4/</url>
     <content><![CDATA[<p>VPS 重装完系统，这几条基本每次都要走一遍。懒得翻笔记，干脆都放这儿。</p>
+<span id="more"></span>
+
 <p>先把源更新一下。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt update &amp;amp;&amp;amp; apt upgrade -y</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt update &amp;&amp; apt upgrade -y</span><br></pre></td></tr></table></figure>
 
 <p>顺手把常用工具装上，省得后面缺什么再补。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt install net-tools vim wget git screen curl xz-utils unzip <span class="built_in">sudo</span> zip t -y</span><br><span class="line">&lt;!-- more --&gt;</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt install net-tools vim wget git screen curl xz-utils unzip <span class="built_in">sudo</span> zip t -y</span><br></pre></td></tr></table></figure>
 
 <p>SSH 里中文乱码，或者宝塔面板一片方块字，加一行 locale 就好了，Ubuntu 和 Debian 都管用。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">echo</span> <span class="string">&#x27;LC_ALL=&quot;en_US.UTF-8&quot;&#x27;</span> &amp;gt;&amp;gt; /etc/default/locale</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">echo</span> <span class="string">&#x27;LC_ALL=&quot;en_US.UTF-8&quot;&#x27;</span> &gt;&gt; /etc/default/locale</span><br></pre></td></tr></table></figure>
 
 <p>宝塔默认不带 IPv6，要开就写个标记文件再重启面板。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> True &amp;gt; /www/server/panel/data/ipv6.pl</span><br><span class="line">bt restart</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> True &gt; /www/server/panel/data/ipv6.pl</span><br><span class="line">bt restart</span><br></pre></td></tr></table></figure>
 
 <p>服务器时间不对的话，用这个选时区，比手改配置文件靠谱。</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dpkg-reconfigure tzdata</span><br></pre></td></tr></table></figure>
 
 <p>免密登录，公钥换成自己的，别照抄。<code>mkdir</code> 那句重复执行会报错，无所谓，忽略就行。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> /root/.ssh</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN+I1HhcBcgv/6WGPTmnsUuV3cun1mUOAmwBdJnk7JwL xingchen&quot;</span> &amp;gt;&amp;gt; /root/.ssh/authorized_keys</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> /root/.ssh</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN+I1HhcBcgv/6WGPTmnsUuV3cun1mUOAmwBdJnk7JwL xingchen&quot;</span> &gt;&gt; /root/.ssh/authorized_keys</span><br></pre></td></tr></table></figure>
 
 <p>装 Caddy，官方源加进来直接 apt 装。</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;deb [trusted=yes] https://apt.fury.io/caddy/&quot;</span> | <span class="built_in">sudo</span> <span class="built_in">tee</span> -a /etc/apt/sources.list.d/caddy-fury.list</span><br><span class="line">apt install caddy</span><br></pre></td></tr></table></figure>
 
 <p>BBR 这两行是写进 sysctl 的，写完记得 <code>sysctl -p</code> 让它生效，不然白写。</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;net.core.default_qdisc=fq&quot;</span> &amp;gt;&amp;gt; /etc/sysctl.conf</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;net.ipv4.tcp_congestion_control=bbr&quot;</span> &amp;gt;&amp;gt; /etc/sysctl.conf</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;net.core.default_qdisc=fq&quot;</span> &gt;&gt; /etc/sysctl.conf</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;net.ipv4.tcp_congestion_control=bbr&quot;</span> &gt;&gt; /etc/sysctl.conf</span><br></pre></td></tr></table></figure>
 
 <p>想知道机器是走 IPv4 还是 IPv6 出去，curl 一下就知道。</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl ip.p3terx.com</span><br></pre></td></tr></table></figure>
@@ -1188,7 +1190,7 @@
 <span id="more"></span>
 
 <p>最近又翻到个老东西，7ghost。PHP 写的网站反向代理程序，装在一台有 PHP 的机器上，填个目标站，它就去抓页面、改链接、吐给你的访客。原理不复杂：服务端用 curl 把目标页拉下来，把 HTML 里的地址替换成自己的域名，再输出。</p>
-<p>我用它干过两件事。一件是给国外访问慢的站做中转，另一件是给没备案的小站套个自己的域名。原文说的“国外速度较慢的小鸡”，讲的就是这个用法。</p>
+<p>我用它干过两件事。一件是给国外访问慢的站做中转，另一件是给没备案的小站套个自己的域名。手头有台国外小鸡，国内访问绕得远，用它转一道就顺畅多了。</p>
 <h2 id="它代理的其实只是-HTML"><a href="#它代理的其实只是-HTML" class="headerlink" title="它代理的其实只是 HTML"></a>它代理的其实只是 HTML</h2><p>这点得先说清楚，不然装完容易失望。7ghost 抓的是页面文本，图片、CSS、JS 要不要转发，看你怎么配。默认规则下相对路径经常挂，页面能出来，样式全丢，白底黑字一片。这是最常见的翻车点。</p>
 <p>所以别指望它是个全能 CDN。它更像个“文本中转站”，适合内容型站点，博客、文档、资讯页都行。重前端、大量接口请求的站，反代完大概率一堆报错。</p>
 <h2 id="装之前先备齐这几样"><a href="#装之前先备齐这几样" class="headerlink" title="装之前先备齐这几样"></a>装之前先备齐这几样</h2><ul>
@@ -1227,7 +1229,10 @@
     <title>4行命令，设置80和443只允许CF访问，防止被扫。</title>
     <url>/2021/12/21/4%E8%A1%8C%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%BE%E7%BD%AE80%E5%92%8C443%E5%8F%AA%E5%85%81%E8%AE%B8CF%E8%AE%BF%E9%97%AE%EF%BC%8C%E9%98%B2%E6%AD%A2%E8%A2%AB%E6%89%AB%E3%80%82/</url>
     <content><![CDATA[<hr>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">iptables -I INPUT -p tcp --dport 80 -j DROP</span><br><span class="line">iptables -I INPUT -p tcp --dport 443 -j DROP</span><br><span class="line">&lt;!-- more --&gt;</span><br><span class="line">curl https://www.cloudflare.com/ips-v4 | awk &#x27;&#123;print &quot;iptables -I INPUT -s &quot;$0&quot; -p tcp --dport 80 -j ACCEPT&quot;&#125;&#x27; | sh</span><br><span class="line">curl https://www.cloudflare.com/ips-v4 | awk &#x27;&#123;print &quot;iptables -I INPUT -s &quot;$0&quot; -p tcp --dport 443 -j ACCEPT&quot;&#125;&#x27; | sh</span><br></pre></td></tr></table></figure>
+<p>只让 Cloudflare 的节点访问 80 和 443，其他来源一律 DROP。防火墙层面就把扫描挡在外面。</p>
+<span id="more"></span>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">iptables -I INPUT -p tcp --dport 80 -j DROP</span><br><span class="line">iptables -I INPUT -p tcp --dport 443 -j DROP</span><br><span class="line">curl https://www.cloudflare.com/ips-v4 | awk &#x27;&#123;print &quot;iptables -I INPUT -s &quot;$0&quot; -p tcp --dport 80 -j ACCEPT&quot;&#125;&#x27; | sh</span><br><span class="line">curl https://www.cloudflare.com/ips-v4 | awk &#x27;&#123;print &quot;iptables -I INPUT -s &quot;$0&quot; -p tcp --dport 443 -j ACCEPT&quot;&#125;&#x27; | sh</span><br></pre></td></tr></table></figure>
 
 <p>ipV6</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">ip6tables -I INPUT -p tcp --dport 80 -j DROP</span><br><span class="line">ip6tables -I INPUT -p tcp --dport 443 -j DROP</span><br><span class="line">curl https://www.cloudflare.com/ips-v6 | awk &#x27;&#123;print &quot;ip6tables -I INPUT -s &quot;$0&quot; -p tcp --dport 80 -j ACCEPT&quot;&#125;&#x27; | sh</span><br><span class="line">curl https://www.cloudflare.com/ips-v6 | awk &#x27;&#123;print &quot;ip6tables -I INPUT -s &quot;$0&quot; -p tcp --dport 443 -j ACCEPT&quot;&#125;&#x27; | sh</span><br></pre></td></tr></table></figure>
@@ -1254,7 +1259,7 @@
 <h2 id="装-ZeroTier"><a href="#装-ZeroTier" class="headerlink" title="装 ZeroTier"></a>装 ZeroTier</h2><p>官方一键脚本，Linux 通用：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -s https://install.zerotier.com/ | <span class="built_in">sudo</span> bash</span><br></pre></td></tr></table></figure>
 
-<p>原文那条少了管道符 <code>|</code>，直接敲会没反应，上面是修好的。</p>
+<p>这条里的管道符 <code>|</code> 别漏，少了会没反应。</p>
 <p>装的时候会看到 <code>Waiting for identity generation...</code>，等一会儿出 <code>Success! You are ZeroTier address [ d56f99571f ]</code> 就成了，括号里那串是你的设备地址，记住。</p>
 <h2 id="启动服务"><a href="#启动服务" class="headerlink" title="启动服务"></a>启动服务</h2><p>脚本一般会自动注册服务，手动确认一下：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl start zerotier-one</span><br><span class="line">systemctl <span class="built_in">enable</span> zerotier-one</span><br></pre></td></tr></table></figure>
@@ -1266,13 +1271,12 @@
 <h2 id="加入网络"><a href="#加入网络" class="headerlink" title="加入网络"></a>加入网络</h2><p>去 zerotier 网页后台建个网络，拿到网络 ID，然后在设备上加入：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">zerotier-cli <span class="built_in">join</span> 你的网络ID</span><br></pre></td></tr></table></figure>
 
-<p>原文写成 <code>zerotier-cli join //你的Zeroiter网络ID</code>，那个 <code>//</code> 是注释符，别照抄。</p>
+<p>网络 ID 直接接在 join 后面，中间不要加 <code>//</code> 之类的符号。</p>
 <p>加完之后回网页后台，在 Members 列表里把这台设备勾上 Authorized，等几秒它就能拿到虚拟网段的 IP 了。用 <code>zerotier-cli listnetworks</code> 能看到分配到的地址。</p>
 <h2 id="彻底卸载"><a href="#彻底卸载" class="headerlink" title="彻底卸载"></a>彻底卸载</h2><p>不想要了就卸干净：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> dpkg -P zerotier-one</span><br><span class="line"><span class="built_in">sudo</span> <span class="built_in">rm</span> -rf /var/lib/zerotier-one/</span><br></pre></td></tr></table></figure>
 
 <p>第二条一定要删。那个目录存着设备身份，不删的话重装还是原来的 address；删了才会生成新身份，相当于换了个新设备。</p>
-<p>原文末尾把卸载那段贴了两遍，这里只留一份。</p>
 ]]></content>
       <categories>
         <category>软路由与网络</category>
@@ -1347,7 +1351,7 @@
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">date</span></span><br><span class="line"><span class="built_in">date</span> -R</span><br></pre></td></tr></table></figure>
 
 <p>第一条看本地时间对不对，第二条看时区偏移是不是 +0800。差八小时就是没生效，或者你改的是硬件时钟。</p>
-<h2 id="语言环境也跟着改一下"><a href="#语言环境也跟着改一下" class="headerlink" title="语言环境也跟着改一下"></a>语言环境也跟着改一下</h2><p>时区改完，中文输出还是乱码或者英文，那是 locale 的事。原文这里写的 <code>env grep LANG</code> 少了一个管道符，正确的是：</p>
+<h2 id="语言环境也跟着改一下"><a href="#语言环境也跟着改一下" class="headerlink" title="语言环境也跟着改一下"></a>语言环境也跟着改一下</h2><p>时区改完，中文输出还是乱码或者英文，那是 locale 的事。查当前语言环境用这条，管道符别漏：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">env</span> | grep LANG</span><br></pre></td></tr></table></figure>
 
 <p>能看到 <code>LANG=zh_CN.UTF-8</code> 或者 <code>LANG=en_US.UTF-8</code> 这类。想临时切英文环境，直接导出：</p>
@@ -1359,7 +1363,7 @@
 <p>Debian 上生成和启用 locale，用这个：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">dpkg-reconfigure locales</span><br></pre></td></tr></table></figure>
 
-<p>在列表里用空格勾上 <code>en_US.UTF-8</code> 和 <code>zh_CN.UTF-8</code>，回车，再选一个作为默认。生成完 <code>/etc/default/locale</code> 会被改写，重新登录才看得到效果。原文后面跟了个 <code>reboot</code>，重启当然也能生效，只是没必要，注销再登一次就够了。</p>
+<p>在列表里用空格勾上 <code>en_US.UTF-8</code> 和 <code>zh_CN.UTF-8</code>，回车，再选一个作为默认。生成完 <code>/etc/default/locale</code> 会被改写，注销再登一次就能看到效果，不用重启。</p>
 <p>CentOS 这边没有 dpkg，对应的是：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">localectl set-locale LANG=en_US.UTF-8</span><br></pre></td></tr></table></figure>
 
@@ -1448,38 +1452,43 @@
 <h2 id="先精简系统"><a href="#先精简系统" class="headerlink" title="先精简系统"></a>先精简系统</h2><p>装之前把用不到的服务清掉，能省出一点内存和磁盘。这步不是必须，但小内存机器上能挤一点是一点：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get -y update &amp;&amp; apt-get -y upgrade &amp;&amp; apt-get dist-upgrade -y</span><br><span class="line">apt-get -y purge apache2* bind9* xinetd samba* nscd* portmap sendmail* sasl2-bin</span><br><span class="line">apt-get -y purge lynx memtester unixodbc python* odbcinst* <span class="built_in">sudo</span> tcpdump ttf-*</span><br><span class="line">apt-get -y autoremove &amp;&amp; apt-get clean</span><br></pre></td></tr></table></figure>
 
-<h2 id="装-Caddy-PHP5"><a href="#装-Caddy-PHP5" class="headerlink" title="装 Caddy + PHP5"></a>装 Caddy + PHP5</h2><p>用 Caddy-Web-Server-Installer 的一键脚本。原作者给的 <code>git.io/JvNd7</code> 短链已经失效（git.io 关停了），这里换成直接从 GitHub 拉：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get install curl -y</span><br><span class="line">bash &lt;(curl -L -s https://raw.githubusercontent.com/caddyserver/caddy/master/README.md)</span><br></pre></td></tr></table></figure>
+<h2 id="装-Caddy"><a href="#装-Caddy" class="headerlink" title="装 Caddy"></a>装 Caddy</h2><p>Debian 8 太老了，Caddy 官方源早就不支持，得先确认 apt 源能用。新机器建议直接上 Debian 11 或 12，省得折腾。</p>
+<p>Debian&#x2F;Ubuntu 通用装法，先把官方源加上：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt install -y debian-keyring debian-archive-keyring apt-transport-https curl</span><br><span class="line">curl -1sLf <span class="string">&#x27;https://dl.cloudsmith.io/public/caddy/stable/gpg.key&#x27;</span> | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg</span><br><span class="line">curl -1sLf <span class="string">&#x27;https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt&#x27;</span> | <span class="built_in">tee</span> /etc/apt/sources.list.d/caddy-stable.list</span><br><span class="line">apt update</span><br><span class="line">apt install caddy</span><br></pre></td></tr></table></figure>
 
-<p>脚本装完，在 SSH 里敲：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">caddy install</span><br></pre></td></tr></table></figure>
+<p>装完 Caddy 会自己起 systemd 服务，配置文件在 <code>/etc/caddy/Caddyfile</code>。</p>
+<h2 id="装-PHP5-和-SQLite3"><a href="#装-PHP5-和-SQLite3" class="headerlink" title="装 PHP5 和 SQLite3"></a>装 PHP5 和 SQLite3</h2><p>Debian 8 的源里还有 PHP5：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get install -y php5-fpm php5-sqlite sqlite</span><br></pre></td></tr></table></figure>
 
-<p>按提示填域名、邮箱这些信息，Caddy 和 PHP5 就装好了，基本不用再调。</p>
-<h2 id="装-SQLite3"><a href="#装-SQLite3" class="headerlink" title="装 SQLite3"></a>装 SQLite3</h2><p>脚本自带 Caddy + PHP5，但没带 SQLite3，单独补上：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get install -y sqlite php5-sqlite</span><br></pre></td></tr></table></figure>
+<p>PHP-FPM 默认监听 unix socket，Caddy 走 fastcgi 连它就行。装完确认服务在跑：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl status php5-fpm</span><br></pre></td></tr></table></figure>
 
+<p>新系统上 PHP5 早就没了，换成 <code>php-fpm php-sqlite3</code>，配置思路一样。</p>
 <h2 id="传代码、改权限"><a href="#传代码、改权限" class="headerlink" title="传代码、改权限"></a>传代码、改权限</h2><p>把站点代码传到 <code>/caddy</code> 目录，绑好域名就能访问。PHP 程序报没权限的话：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">chown</span> -R caddy:caddy /caddy</span><br></pre></td></tr></table></figure>
 
 <p>每次更新完代码都要执行一遍这条，不然新文件属主不对。</p>
-<h2 id="PHP-设置"><a href="#PHP-设置" class="headerlink" title="PHP 设置"></a>PHP 设置</h2><p>只针对 Debian 8，改 <code>/php.ini</code>。放开被禁用的函数：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@^disable_functions.*@disable_functions = passthru,exec,system,chroot,chgrp,chown,shell_exec,proc_open,proc_get_status,ini_alter,ini_restore,dl,openlog,syslog,readlink,symlink,popepassthru,stream_socket_server,fsocket,popen@&#x27;</span> /php.ini</span><br></pre></td></tr></table></figure>
+<h2 id="PHP-设置"><a href="#PHP-设置" class="headerlink" title="PHP 设置"></a>PHP 设置</h2><p>改 php.ini，路径一般在 <code>/etc/php5/fpm/php.ini</code>。放开被禁用的函数：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@^disable_functions.*@disable_functions = passthru,exec,system,chroot,chgrp,chown,shell_exec,proc_open,proc_get_status,ini_alter,ini_restore,dl,openlog,syslog,readlink,symlink,popepassthru,stream_socket_server,fsocket,popen@&#x27;</span> /etc/php5/fpm/php.ini</span><br></pre></td></tr></table></figure>
 
 <p>改时区：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@^;date.timezone.*@date.timezone = Asia/Shanghai@&#x27;</span> /php.ini</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@^;date.timezone.*@date.timezone = Asia/Shanghai@&#x27;</span> /etc/php5/fpm/php.ini</span><br></pre></td></tr></table></figure>
 
-<p>原文写的是 <code>/Shanghai</code>，少了个 <code>Asia</code>，照抄会报错。</p>
 <p>内存限制压到 16M：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@^memory_limit.*@memory_limit = 16M@&#x27;</span> /php.ini</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@^memory_limit.*@memory_limit = 16M@&#x27;</span> /etc/php5/fpm/php.ini</span><br></pre></td></tr></table></figure>
 
-<h2 id="多域名绑定"><a href="#多域名绑定" class="headerlink" title="多域名绑定"></a>多域名绑定</h2><p>编辑 <code>/Caddyfile</code>，每个域名用大括号包一段。比如下面这份，主站解析 PHP、80 和 443 分别处理：</p>
+<p>改完重启 PHP-FPM：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl restart php5-fpm</span><br></pre></td></tr></table></figure>
+
+<h2 id="多域名绑定"><a href="#多域名绑定" class="headerlink" title="多域名绑定"></a>多域名绑定</h2><p>编辑 <code>/etc/caddy/Caddyfile</code>，每个域名用大括号包一段。比如下面这份，主站解析 PHP、80 和 443 分别处理：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  root /</span><br><span class="line">  gzip</span><br><span class="line">  log /access.log</span><br><span class="line">  errors /error.log</span><br><span class="line">  fastcgi / 127.0.0.1:9000 php</span><br><span class="line">  rewrite &#123;</span><br><span class="line">    if &#123;path&#125; not_match ^/admin</span><br><span class="line">    to &#123;path&#125; &#123;path&#125;/ /index.php?&#123;query&#125;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">:80 &#123;</span><br><span class="line">  gzip</span><br><span class="line">  proxy /</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">:443 &#123;</span><br><span class="line">  root /caddy</span><br><span class="line">  gzip</span><br><span class="line">  log /access.log</span><br><span class="line">  errors /error.log</span><br><span class="line">  fastcgi / 127.0.0.1:9000 php</span><br><span class="line">  tls 你的邮箱@example.com</span><br><span class="line">  proxy /ws localhost:10000 &#123;</span><br><span class="line">    websocket</span><br><span class="line">    header_upstream -Origin</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>几个指令的意思：<code>root</code> 是代码目录，<code>gzip</code> 开压缩，<code>log</code>&#x2F;<code>errors</code> 是日志，<code>fastcgi</code> 让 PHP 能解析（纯反代可以不要），<code>tls</code> 后面跟邮箱能自动申请证书，<code>proxy</code> 做反向代理，<code>/ws</code> 是路径，可以反代到本地端口或外网地址。</p>
-<p>改完 <code>/Caddyfile</code> 或 <code>/php.ini</code> 都要重启才生效：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">caddy restart</span><br></pre></td></tr></table></figure>
+<p>这套是 Caddy 1.x 的语法，现在装的是 2.x，写法变了，Caddyfile 要按新版本调整。</p>
+<p>改完配置重启才生效：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl restart caddy</span><br></pre></td></tr></table></figure>
 
-<p><code>caddy help</code> 能看状态和更多管理命令。</p>
+<p><code>caddy version</code> 能看当前版本，<code>caddy validate --config /etc/caddy/Caddyfile</code> 能查配置语法。</p>
 ]]></content>
       <categories>
         <category>VPS 与服务器</category>
@@ -1508,7 +1517,6 @@
 <p><strong>FileBrowser</strong>（文件管理器）：官方提供一键安装脚本，也能直接下 arm64 二进制：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://raw.githubusercontent.com/filebrowser/get/master/get.sh | bash</span><br><span class="line">filebrowser -r /path/to/files</span><br></pre></td></tr></table></figure>
 
-<p>原来那几个 <code>mouyijun.gitee.io/script/*.sh</code> 的一键脚本链接已经失效了，现在拉下来是 404，别再照着老文章敲。上面给的是官方的通用装法。</p>
 <h2 id="通用安装套路"><a href="#通用安装套路" class="headerlink" title="通用安装套路"></a>通用安装套路</h2><p>拿到 ARM 二进制之后：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">tar -zxvf xxx-arm64.tar.gz     <span class="comment"># 解压</span></span><br><span class="line"><span class="built_in">chmod</span> +x xxx                   <span class="comment"># 给执行权限</span></span><br><span class="line">./xxx --<span class="built_in">help</span>                   <span class="comment"># 先看支持什么参数</span></span><br></pre></td></tr></table></figure>
 
@@ -1516,7 +1524,7 @@
 <figure class="highlight ini"><table><tr><td class="code"><pre><span class="line"><span class="section">[Unit]</span></span><br><span class="line"><span class="attr">Description</span>=My ARM App</span><br><span class="line"><span class="attr">After</span>=network.target</span><br><span class="line"></span><br><span class="line"><span class="section">[Service]</span></span><br><span class="line"><span class="attr">Type</span>=simple</span><br><span class="line"><span class="attr">WorkingDirectory</span>=/opt/myapp</span><br><span class="line"><span class="attr">ExecStart</span>=/opt/myapp/xxx</span><br><span class="line"><span class="attr">Restart</span>=always</span><br><span class="line"></span><br><span class="line"><span class="section">[Install]</span></span><br><span class="line"><span class="attr">WantedBy</span>=multi-user.target</span><br></pre></td></tr></table></figure>
 
 <p>放到 <code>/etc/systemd/system/</code> 里，<code>systemctl enable --now myapp</code> 就齐了。</p>
-<p>原文那个 <code>wky.sssin.cn</code> 的转载地址也打不开了，遇到失效链接别死磕，去项目的 GitHub 主页找最新的 Release 最稳。</p>
+<p>装之前先确认架构，<code>uname -m</code> 输出 aarch64 就用 arm64 包，armv7l 得找 arm 版的，下错了运行会直接报格式错误。这些程序的 GitHub 主页 Release 页一般都有各架构的包，认准文件名里的架构标识。</p>
 ]]></content>
       <categories>
         <category>盒子与影音</category>
@@ -1599,14 +1607,13 @@
     <content><![CDATA[<hr>
 <p>克隆 GitHub 上的仓库，卡在 <code>Receiving objects</code> 半天不动，进度条一格一格挪，这事谁碰上都烦。</p>
 <p>比如：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git clone https://github.com/lxk0301/jd_scripts.git</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git clone https://github.com/nodejs/node.git</span><br></pre></td></tr></table></figure>
 
-<p>以前有个偷懒的办法，在 com 后面加 <code>.cnpmjs.org</code>，走国内镜像。这个镜像早就停了，域名解析不到，老教程里还在传，改完只会多等一次超时。别照着抄了。</p>
 <span id="more"></span>
 
 <p>现在还能用的几个办法，按省事的程度排。</p>
 <h2 id="浅克隆，不要历史"><a href="#浅克隆，不要历史" class="headerlink" title="浅克隆，不要历史"></a>浅克隆，不要历史</h2><p>只要最新代码：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git clone --depth=1 https://github.com/lxk0301/jd_scripts.git</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git clone --depth=1 https://github.com/nodejs/node.git</span><br></pre></td></tr></table></figure>
 
 <p>历史记录一下少一大截，速度能快好几倍。后面想看提交记录，再补回来：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git fetch --unshallow</span><br></pre></td></tr></table></figure>
@@ -1670,7 +1677,7 @@
 <p><code>@latest</code> 的缓存短一些，适合还在改的图。但线上文章尽量别用 latest，哪天图被替换了，读者看到的和写的时候不一样。</p>
 <h2 id="别拿它当网盘"><a href="#别拿它当网盘" class="headerlink" title="别拿它当网盘"></a>别拿它当网盘</h2><p>单文件别太大，几十 MB 的图会被拒，仓库也别塞满。图片先压一道，WebP 或者压缩过的 PNG 都行，一张几 MB 的图放正文里，加载体验很差。</p>
 <p>jsDelivr 对滥用是有意见的，拿它做大流量图床、放视频、放软件包，被限速甚至封仓库都不奇怪。个人博客的图片量问题不大。</p>
-<p>国内访问时好时坏。2021 年那阵出过备案的事，国内节点掉过一段时间，后来恢复了，但速度不稳定。重要图片我本地都留了备份，真打不开就换回仓库地址。</p>
+<p>国内访问时好时坏，速度不算稳定。重要图片我本地都留了备份，真加载不出来就换回仓库地址。</p>
 <p>还有两个小细节。路径大小写敏感，<code>Pic.png</code> 和 <code>pic.png</code> 是两个东西。分支从 master 改名成 main 之后，<code>@master</code> 的地址会 404，得跟着改。</p>
 ]]></content>
       <categories>
@@ -1702,7 +1709,7 @@
 <p><code>-r</code> 是递归删子目录和文件，<code>-f</code> 是强制不提示。文件夹名带空格要加引号：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">rm</span> -rf <span class="string">&#x27;/Naughty America SiteRip 4K Part13-sweety&#x27;</span></span><br></pre></td></tr></table></figure>
 
-<p><strong>这句一定要看清楚再回车</strong>：原文示例写的是 <code>rm -rf /</code>，那是删整个系统，千万别照抄。路径里有变量时更要小心，变量空了就变成删根目录。我习惯先 <code>ls</code> 一遍确认。</p>
+<p><strong>这句一定要看清楚再回车</strong>：<code>rm -rf /</code> 是删整个系统，千万别这么写。路径里有变量时更要小心，变量空了就变成删根目录。我习惯先 <code>ls</code> 一遍确认。</p>
 <p>打包和解压：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">tar zcvf test.tar.gz /目录</span><br><span class="line">tar zxvf test.tar.gz</span><br></pre></td></tr></table></figure>
 
@@ -1714,11 +1721,11 @@
 <h2 id="硬盘和硬件"><a href="#硬盘和硬件" class="headerlink" title="硬盘和硬件"></a>硬盘和硬件</h2><p>看硬盘通电时间：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get install smartmontools</span><br><span class="line">smartctl -A /dev/sda</span><br></pre></td></tr></table></figure>
 
-<p>单位是小时。原文写的是 <code>/sda</code>，少了 <code>dev</code>，照抄会找不到设备。</p>
+<p>单位是小时。设备路径写全，是 <code>/dev/sda</code>，漏了 <code>dev</code> 会找不到设备。</p>
 <p>测 SSD 读写：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get install hdparm -y</span><br><span class="line">fdisk -l</span><br><span class="line">hdparm -t /dev/sda</span><br></pre></td></tr></table></figure>
 
-<p><code>fdisk -l</code> 先找出磁盘号，再测速。原文的 <code>install hdparm -y</code> 和 <code>/hda</code> 都是笔误，上面是修好的。</p>
+<p><code>fdisk -l</code> 先找出磁盘号，再测速。装包用 <code>apt-get install</code>，别写成 <code>install</code>；设备路径也是 <code>/dev/sda</code>，不是 <code>/hda</code>。</p>
 <p>IPv6 测试，VPS 上：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ping6</span><br></pre></td></tr></table></figure>
 
@@ -1746,7 +1753,7 @@
 <h2 id="卸载阿里云盾"><a href="#卸载阿里云盾" class="headerlink" title="卸载阿里云盾"></a>卸载阿里云盾</h2><p>清掉云盾监控：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">pkill aliyun-service</span><br><span class="line"><span class="built_in">rm</span> -fr /usr/local/agentwatch /usr/local/aliyun-service</span><br><span class="line"><span class="built_in">rm</span> -rf /usr/local/aegis</span><br></pre></td></tr></table></figure>
 
-<p>原文里那两行 <code>wget ...</code> 是占位符，具体的卸载脚本地址早就失效了，别去网上乱找，直接从阿里云控制台重装系统更干净。</p>
+<p>想彻底清掉，直接从阿里云控制台重装系统最干净，比手动删文件稳妥。</p>
 <h2 id="wget-下载"><a href="#wget-下载" class="headerlink" title="wget 下载"></a>wget 下载</h2><p>装 wget：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get update</span><br><span class="line">apt-get install wget</span><br><span class="line">wget --version</span><br></pre></td></tr></table></figure>
 
@@ -1804,12 +1811,12 @@
 <p>交互界面里按 <code>n</code> 新建分区，一路选默认：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">Command (m for help): n</span><br><span class="line">Partition type:</span><br><span class="line">   p   primary (0 primary, 0 extended, 4 free)</span><br><span class="line">   e   extended</span><br><span class="line">Select (default p): p</span><br><span class="line">Partition number (1-4, default 1): 1</span><br><span class="line">First sector (2048-..., default 2048):</span><br><span class="line">Last sector, +sectors or +size&#123;K,M,G,T,P&#125;: </span><br><span class="line">Created a new partition 1 of type &#x27;Linux&#x27; and of size xxx GiB.</span><br><span class="line">Command (m for help): wq</span><br></pre></td></tr></table></figure>
 
-<p>最后 <code>wq</code> 保存退出。原文那段示例里分区号选的是 2、起始扇区从 651175056 开始，是因为那块盘已经有一个分区了。新盘从 1 开始就行。</p>
+<p>最后 <code>wq</code> 保存退出。盘上已有分区的话，分区号接着往后排，起始扇区也不会从 0 开始。新盘直接从 1 开始就行。</p>
 <p>如果保存时提示 <code>Re-reading the partition table failed.: Device or resource busy</code>，执行：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">partprobe</span><br></pre></td></tr></table></figure>
 
 <p>让内核重新读分区表，不用重启。</p>
-<h2 id="格式化"><a href="#格式化" class="headerlink" title="格式化"></a>格式化</h2><p>原文这里写的是 <code>mkfs -t ext4 /dev/sdb</code>，那是<strong>整块盘</strong>格式化，会清掉分区表。分好区之后应该格式化分区：</p>
+<h2 id="格式化"><a href="#格式化" class="headerlink" title="格式化"></a>格式化</h2><p>别写成 <code>mkfs -t ext4 /dev/sdb</code>，那是对<strong>整块盘</strong>格式化，会清掉分区表。分好区之后应该格式化分区：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">mkfs.ext4 /dev/sdb1</span><br></pre></td></tr></table></figure>
 
 <p><code>/dev/sdb1</code> 是刚才建的第一个分区。想给整块盘直接格式化不加分区也可以，但一般不建议。</p>
@@ -1818,12 +1825,12 @@
 <p>挂载点目录要先建好。看挂没挂上、用了多少：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">df</span> -h</span><br></pre></td></tr></table></figure>
 
-<p>原文写的 <code>df -l</code> 是只看本地文件系统，平时用 <code>df -h</code> 带单位更直观。</p>
+<p><code>df -l</code> 只看本地文件系统，平时用 <code>df -h</code> 带单位更直观。</p>
 <p>想开机自动挂载，在 <code>/etc/fstab</code> 里加：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">/dev/sdb1  /mnt/disk_1  ext4  defaults  0  2</span><br></pre></td></tr></table></figure>
 
 <p>改完 <code>mount -a</code> 测一下，没报错再重启，不然开机可能进不去系统。</p>
-<h2 id="关于-partition-满了"><a href="#关于-partition-满了" class="headerlink" title="关于 partition 满了"></a>关于 partition 满了</h2><p>原文提到删 swapper 分区腾 partition 号，这招能顶一时但确实不是好办法。partition 号用完了，应该改用 GPT 分区表（用 gdisk&#x2F;parted），支持上百个分区，不用跟 MBR 的 4 个主分区较劲。真遇到这事，备份数据转 GPT 才是正路。</p>
+<h2 id="关于-partition-满了"><a href="#关于-partition-满了" class="headerlink" title="关于 partition 满了"></a>关于 partition 满了</h2><p>删 swapper 分区腾 partition 号这招能顶一时，但不是好办法。partition 号用完了，应该改用 GPT 分区表（用 gdisk&#x2F;parted），支持上百个分区，不用跟 MBR 的 4 个主分区较劲。真遇到这事，备份数据转 GPT 才是正路。</p>
 ]]></content>
       <categories>
         <category>VPS 与服务器</category>
@@ -2025,9 +2032,9 @@
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://get.docker.com -o get-docker.sh</span><br><span class="line">sh get-docker.sh --mirror Aliyun</span><br></pre></td></tr></table></figure>
 
 <p>配镜像加速：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p /etc/docker</span><br><span class="line"><span class="built_in">tee</span> /etc/docker/daemon.json &lt;&lt;-<span class="string">&#x27;EOF&#x27;</span></span><br><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;registry-mirrors&quot;</span>: [</span><br><span class="line">    <span class="string">&quot;https://mirror.baidubce.com&quot;</span>,</span><br><span class="line">    <span class="string">&quot;https://registry.docker-cn.com&quot;</span>,</span><br><span class="line">    <span class="string">&quot;http://hub-mirror.c.163.com&quot;</span>]</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p /etc/docker</span><br><span class="line"><span class="built_in">tee</span> /etc/docker/daemon.json &lt;&lt;-<span class="string">&#x27;EOF&#x27;</span></span><br><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;registry-mirrors&quot;</span>: [</span><br><span class="line">    <span class="string">&quot;https://你的加速器地址.mirror.aliyuncs.com&quot;</span>]</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
 
-<p>那几个加速地址有的已经不稳定，自己去阿里云控制台申请一个专属的加速器地址替换进去最稳。</p>
+<p>加速器地址去阿里云控制台的「容器镜像服务」里申请，每人一个专属地址，填进去重启 Docker 就生效。公共镜像站换得太勤，写死了迟早要改。</p>
 <p>重启 Docker 生效：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl restart docker</span><br></pre></td></tr></table></figure>
 
@@ -2064,7 +2071,7 @@
 <p>然后刷新：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt update &amp;&amp; apt upgrade -y</span><br></pre></td></tr></table></figure>
 
-<h2 id="用-sed-一键换源"><a href="#用-sed-一键换源" class="headerlink" title="用 sed 一键换源"></a>用 sed 一键换源</h2><p>不想手动编辑，也可以用 sed 批量替换。原文的 sed 表达式少了分隔符，直接抄会报错，下面是修好的：</p>
+<h2 id="用-sed-一键换源"><a href="#用-sed-一键换源" class="headerlink" title="用 sed 一键换源"></a>用 sed 一键换源</h2><p>不想手动编辑，也可以用 sed 批量替换。分隔符别漏，这里用 <code>@</code> 而不是 <code>/</code>，因为替换内容里有斜杠：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">sed -i <span class="string">&#x27;s@deb.debian.org@mirrors.tuna.tsinghua.edu.cn@g&#x27;</span> /etc/apt/sources.list</span><br><span class="line">sed -i <span class="string">&#x27;s@security.debian.org@mirrors.tuna.tsinghua.edu.cn/debian-security@g&#x27;</span> /etc/apt/sources.list</span><br><span class="line">sed -i <span class="string">&#x27;s@apt.armbian.com@mirrors.tuna.tsinghua.edu.cn/armbian@g&#x27;</span> /etc/apt/sources.list.d/armbian.list</span><br></pre></td></tr></table></figure>
 
 <p>这里用 <code>@</code> 当分隔符是因为替换内容里有 <code>/</code>，用常见的 <code>/</code> 当分隔符就得转义。</p>
@@ -2075,7 +2082,7 @@
 <p>在 SSH 里配 daemon.json：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p /etc/docker</span><br><span class="line"><span class="built_in">tee</span> /etc/docker/daemon.json &lt;&lt;-<span class="string">&#x27;EOF&#x27;</span></span><br><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;registry-mirrors&quot;</span>: [<span class="string">&quot;https://你的加速器地址&quot;</span>]</span><br><span class="line">&#125;</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
 
-<p>原文的 <code>tee /etc/docker/daemon.json</code> 少了后面的写法，配置写不进去，上面补全了。换成自己拿到的地址。</p>
+<p><code>tee</code> 后面要跟完整的 heredoc，光写文件名配置写不进去。地址换成自己拿到的。</p>
 <p>然后重启 Docker：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl daemon-reload</span><br><span class="line">systemctl restart docker</span><br></pre></td></tr></table></figure>
 
@@ -2180,7 +2187,7 @@
 <h2 id="SuperBench-sh"><a href="#SuperBench-sh" class="headerlink" title="SuperBench.sh"></a>SuperBench.sh</h2><p>SuperBench.sh 是在 bench.sh 基础上改的，把测速节点换成了国内的，对国内访问为主的机器更有参考价值。不过原来那个地址已经废了：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">wget -qO- git.io/superbench.sh  bash</span><br></pre></td></tr></table></figure>
 
-<p>git.io 这个短链服务 2022 年就关停了，这条命令现在只会返回一堆 404 或者干脆卡住。脚本本身还有人维护，但地址换过好几轮，我没实测过就不贴新地址了，免得又是个死链。看到老教程里还写着 git.io 的，跳过就行。</p>
+<p>脚本本身还有人维护，但地址换过好几轮，用之前先确认一下。</p>
 <p>想换个口味可以试 YABS：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">curl -sL yabs.sh | bash</span><br></pre></td></tr></table></figure>
 
@@ -2209,8 +2216,8 @@
     <content><![CDATA[<hr>
 <span id="more"></span>
 
-<p>这篇原来只贴了一行 <code>wget</code>，拉的是 chiakge 的 Linux-NetSpeed 一键脚本。那个仓库早就没了，现在拉下来是 404 或者一个空文件，脚本本身已经失效，所以我把它删了。同类的一键脚本这几年也陆续失效，有的作者直接删库，有的还在但内核版本对不上。</p>
-<p>与其到处找能用的脚本，不如自己改两行 sysctl。BBR 这东西说到底就是内核里的一个拥塞控制算法，开它不需要脚本，也不需要重启机器。</p>
+<p>网上那些一键脚本，拉下来经常是空文件或者根本下不动，内核版本也未必对得上。</p>
+<p>与其到处找能用的，不如自己改两行 sysctl。BBR 这东西说到底就是内核里的一个拥塞控制算法，开它不需要脚本，也不需要重启机器。</p>
 <h2 id="先看内核够不够"><a href="#先看内核够不够" class="headerlink" title="先看内核够不够"></a>先看内核够不够</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">uname</span> -r</span><br></pre></td></tr></table></figure>
 
 <p>输出 4.9 以上才有 BBR。4.9 到 4.13 之间是初版，能用但不如后来的稳。5.4、5.10 这些长期支持版内核都自带，Debian 10 以后、Ubuntu 18.04 以后默认就在这个范围里。</p>
@@ -2307,7 +2314,7 @@
 <p>不想让它开机自启就把服务禁掉，想恢复再 enable：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl <span class="built_in">disable</span> --now wg-quick@wgcf</span><br><span class="line">systemctl <span class="built_in">enable</span> --now wg-quick@wgcf</span><br></pre></td></tr></table></figure>
 
-<p>原文里这两条写的是 <code>–now</code>，那个长破折号是排版弄出来的，实际命令是两个短横线 <code>--now</code>，照着抄会报错。</p>
+<p>注意是 <code>--now</code>，两个短横线。从网页复制经常变成中文长横 <code>–</code>，照着抄会报错。</p>
 ]]></content>
       <categories>
         <category>VPS 与服务器</category>
@@ -2327,7 +2334,7 @@
 <h2 id="装"><a href="#装" class="headerlink" title="装"></a>装</h2><p>Debian&#x2F;Ubuntu 先把官方源加上：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">sudo</span> apt install -y debian-keyring debian-archive-keyring apt-transport-https</span><br><span class="line">curl -1sLf <span class="string">&#x27;https://dl.cloudsmith.io/public/caddy/stable/gpg.key&#x27;</span> | <span class="built_in">sudo</span> apt-key add -</span><br><span class="line">curl -1sLf <span class="string">&#x27;https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt&#x27;</span> | <span class="built_in">sudo</span> <span class="built_in">tee</span> -a /etc/apt/sources.list.d/caddy-stable.list</span><br><span class="line"><span class="built_in">sudo</span> apt update</span><br><span class="line"><span class="built_in">sudo</span> apt install caddy</span><br></pre></td></tr></table></figure>
 
-<p>原文那两条 curl 后面少了管道符 <code>|</code>，直接抄会报错，上面是修好的。</p>
+<p>那两条 curl 后面的管道符 <code>|</code> 别漏，少了会报错。</p>
 <h2 id="配置文件"><a href="#配置文件" class="headerlink" title="配置文件"></a>配置文件</h2><p>主配置在：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">/etc/caddy/Caddyfile</span><br></pre></td></tr></table></figure>
 
@@ -2365,11 +2372,11 @@
 
 <h2 id="先看看手里有什么"><a href="#先看看手里有什么" class="headerlink" title="先看看手里有什么"></a>先看看手里有什么</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker images        <span class="comment"># 本地镜像列表</span></span><br><span class="line">docker ps -a         <span class="comment"># 所有容器，包括停掉的</span></span><br></pre></td></tr></table></figure>
 
-<p>原文写的 <code>docker image</code> 少了 s，实际命令是 <code>docker images</code>。</p>
+<p>注意命令是 <code>docker images</code>，带 s。</p>
 <h2 id="起一个容器改环境"><a href="#起一个容器改环境" class="headerlink" title="起一个容器改环境"></a>起一个容器改环境</h2><p>用 debian 起个容器，进去装常用工具：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -itd --name blog debian</span><br><span class="line">docker <span class="built_in">exec</span> -it blog /bin/bash</span><br></pre></td></tr></table></figure>
 
-<p>装东西之前先刷源，原文那条 <code>apt install -y upgrade</code> 写错了，upgrade 是 apt 的参数不是包名，正确写法是：</p>
+<p>装东西之前先刷源。注意 upgrade 是 apt 的参数不是包名，写法是：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt update</span><br><span class="line">apt upgrade -y</span><br><span class="line">apt install -y vim curl wget bash htop</span><br></pre></td></tr></table></figure>
 
 <p>顺手把时区改成上海：</p>
@@ -2426,7 +2433,7 @@
 <h2 id="系统-crontab-长什么样"><a href="#系统-crontab-长什么样" class="headerlink" title="系统 crontab 长什么样"></a>系统 crontab 长什么样</h2><p><code>/etc/crontab</code> 跟用户自己的 crontab 不同，它多了一个 user 字段：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">SHELL=/bin/sh</span><br><span class="line">PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin</span><br><span class="line"></span><br><span class="line"># m h dom mon dow user  command</span><br><span class="line">17 *    * * *   root    cd / &amp;&amp; run-parts --report /etc/cron.hourly</span><br><span class="line">25 6    * * *   root    test -x /usr/sbin/anacron || ( cd / &amp;&amp; run-parts --report /etc/cron.daily )</span><br><span class="line">47 6    * * 7   root    test -x /usr/sbin/anacron || ( cd / &amp;&amp; run-parts --report /etc/cron.weekly )</span><br><span class="line">52 6    1 * *   root    test -x /usr/sbin/anacron || ( cd / &amp;&amp; run-parts --report /etc/cron.monthly )</span><br><span class="line"></span><br><span class="line">@reboot root /root/rules.sh</span><br></pre></td></tr></table></figure>
 
-<p>原文里那几个 <code>test -x ... ( cd ... )</code> 少了 <code>||</code>，上面是修好的。</p>
+<p>那几个 <code>test -x ... ( cd ... )</code> 中间要有 <code>||</code>，少了会执行失败。</p>
 <p>改完不用重启，<code>systemctl restart cron</code> 或者直接等下次开机就生效。</p>
 <h2 id="什么时候用-systemd"><a href="#什么时候用-systemd" class="headerlink" title="什么时候用 systemd"></a>什么时候用 systemd</h2><p><code>@reboot</code> 适合跑一次就结束的脚本，比如加 iptables 规则、挂载点初始化。要是程序需要常驻、要管日志、要失败自动拉起，还是写个 systemd 服务更合适，能看状态、能控制重启策略。</p>
 <p>另外如果脚本里要联网，开机那会儿网络可能还没就绪，最好在脚本开头等几秒，或者改用 systemd 的 <code>After=network-online.target</code>。</p>
@@ -2452,11 +2459,11 @@
 <p>登进去敲：</p>
 <p><code>ip link show eth0</code></p>
 <p>输出里 <code>link/ether</code> 后面那串就是当前 MAC。老一点的系统用 <code>ifconfig eth0</code>，看 <code>ether</code> 那一行。</p>
-<p>自己编一个也行，但第一个字节有讲究。它的倒数第二位是「本地管理」标志，置 1 表示这不是厂商烧的地址，用起来不容易撞。原文里那个 <code>1A</code> 就是这种：十六进制 1A 换成二进制是 00011010，倒数第二位是 1，最低位是 0，说明是单播地址。照着这个格式改就行，别用全 0、全 F，也别跟局域网里已有设备重复。</p>
+<p>自己编一个也行，但第一个字节有讲究。它的倒数第二位是「本地管理」标志，置 1 表示这不是厂商烧的地址，用起来不容易撞。比如 <code>1A</code>：十六进制 1A 换成二进制是 00011010，倒数第二位是 1，最低位是 0，说明是单播地址。照着这个格式改就行，别用全 0、全 F，也别跟局域网里已有设备重复。</p>
 <p><strong>配置文件在 &#x2F;etc&#x2F;network&#x2F;interfaces</strong></p>
-<p>原文那条命令少了个斜杠：</p>
+<p>路径前面的斜杠别漏：</p>
 <p><code>vim etc/network/interfaces</code></p>
-<p>照着敲会在当前目录新建一个空文件，改完重启屁用没有。正确的是 <code>/etc/network/interfaces</code>。</p>
+<p>这样敲会在当前目录新建一个空文件，改完重启屁用没有。正确的是 <code>/etc/network/interfaces</code>。</p>
 <p>打开以后找到 <code>iface eth0 inet dhcp</code> 这一行，在它下面加一行，保存：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">pre-up ifconfig eth0 hw ether 1A:33:E6:90:1F:27</span><br></pre></td></tr></table></figure>
 
@@ -2637,10 +2644,9 @@
   <entry>
     <title>一键DD脚本</title>
     <url>/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/</url>
-    <content><![CDATA[<p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。</p>
+    <content><![CDATA[<p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。</p>
 <span id="more"></span>
 
-<p>更新记录：20210127 换了部分 Windows 镜像，20210109 加了 Ubuntu 20.04，20200708 开始对国内主机自动用国内镜像源。</p>
 <h2 id="装前置组件"><a href="#装前置组件" class="headerlink" title="装前置组件"></a>装前置组件</h2><p>Debian&#x2F;Ubuntu：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt-get install -y xz-utils openssl gawk file wget screen &amp;&amp; screen -S os</span><br></pre></td></tr></table></figure>
 
@@ -2651,15 +2657,16 @@
 <p>装之前把缓存刷一下，脚本下载失败多半是源的问题：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">yum makecache &amp;&amp; yum update -y     <span class="comment"># CentOS</span></span><br><span class="line">apt update -y &amp;&amp; apt dist-upgrade -y  <span class="comment"># Debian/Ubuntu</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="跑脚本"><a href="#跑脚本" class="headerlink" title="跑脚本"></a>跑脚本</h2><p>原文的 <code>git.io/betags</code> 短链已经失效了（git.io 在 2022 年关停），别再照着抄。这类脚本现在直接从作者仓库拿，或者用萌咖那套 <code>InstallNET.sh</code>，思路一样：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget --no-check-certificate -O AutoReinstall.sh 脚本地址 &amp;&amp; <span class="built_in">chmod</span> a+x AutoReinstall.sh &amp;&amp; bash AutoReinstall.sh</span><br></pre></td></tr></table></figure>
+<h2 id="跑脚本"><a href="#跑脚本" class="headerlink" title="跑脚本"></a>跑脚本</h2><p>萌咖那套 InstallNET.sh 最稳，参数清晰，支持的系统也全：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">bash &lt;(wget --no-check-certificate -qO- <span class="string">&#x27;https://raw.githubusercontent.com/MoeClub/Note/master/InstallNET.sh&#x27;</span>) -d 11 -v 64 -p <span class="string">&#x27;你的root密码&#x27;</span></span><br></pre></td></tr></table></figure>
 
+<p><code>-d</code> 后面跟 Debian 版本号，<code>-c</code> 是 CentOS，<code>-v 64</code> 表示 64 位，<code>-p</code> 设 root 密码。</p>
 <p>国内主机可能拉不到 raw.githubusercontent.com，改 hosts 再试：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;199.232.68.133 raw.githubusercontent.com&quot;</span> &gt;&gt; /etc/hosts</span><br></pre></td></tr></table></figure>
 
 <h2 id="DD-安装界面"><a href="#DD-安装界面" class="headerlink" title="DD 安装界面"></a>DD 安装界面</h2><p>跑起来先问要不要 DD，输入 Y 确认后主机自动获取 IP，输 N 就自己填。选 N 时脚本会检测当前 IP，对了按 Y 用，不对按 N 手填。</p>
-<p>然后选系统，输入编号，99 是自定义镜像。默认密码不是自己设的，介意的话用自定义镜像。</p>
-<p>22 合 1 的编号和默认密码：</p>
+<p>然后选系统，输入编号。有些整合脚本带 99 号自定义镜像选项，用自己准备的镜像包就行。</p>
+<p>常见的整合脚本会内置这些系统，默认密码都是固定的：</p>
 <table>
 <thead>
 <tr>
@@ -2778,15 +2785,10 @@
 <td align="left">Windows 7 Ent Lite</td>
 <td align="left">nat.ee</td>
 </tr>
-<tr>
-<td align="left">99</td>
-<td align="left">自定义镜像</td>
-<td align="left">自己设</td>
-</tr>
 </tbody></table>
 <p>装完第一件事改密码，这些密码网上都挂着，不改等于裸奔。</p>
 <h2 id="一个坑"><a href="#一个坑" class="headerlink" title="一个坑"></a>一个坑</h2><p>谷歌云原版系统上 DD，自动获取的子网掩码可能是 255.255.255.255，装完直接离线。遇到这种就在提示输网络配置时手填正确的，比如 255.255.255.0。</p>
-<p>脚本和系统镜像都是网上收集的，用之前自己掂量，重要机器别拿来做实验。感谢 Vicer、cxt、hiCasper 这些写脚本的大佬，站长只是搬运工。</p>
+<p>系统镜像来自网络收集，用之前自己掂量，重要机器别拿来做实验。</p>
 ]]></content>
       <categories>
         <category>VPS 与服务器</category>
@@ -2807,13 +2809,13 @@
 <p>speedtest-x 就是这种。一个 Docker 容器起来，浏览器打开就能测，上传下载延迟都算好，页面上还能翻历史记录。</p>
 <p>我一般这么装。</p>
 <h2 id="先把-curl-和-Docker-装上"><a href="#先把-curl-和-Docker-装上" class="headerlink" title="先把 curl 和 Docker 装上"></a>先把 curl 和 Docker 装上</h2><p><code>apt update &amp;&amp; apt install curl</code>  </p>
-<p>装 Docker 那行，原文是这么写的：</p>
+<p>装 Docker 用这条：</p>
 <p><code>curl -sSL https://get.docker.com/ sh</code>  </p>
 <p>少了根竖线。curl 会把 <code>sh</code> 也当成地址去请求，脚本根本没执行，装完还是 <code>docker: command not found</code>。正确写法：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -fsSL https://get.docker.com | sh</span><br></pre></td></tr></table></figure>
 
 <p>装完 <code>docker -v</code> 看一眼，出版本号就成了。</p>
-<h2 id="起容器时把重启策略补上"><a href="#起容器时把重启策略补上" class="headerlink" title="起容器时把重启策略补上"></a>起容器时把重启策略补上</h2><p>原文这行能跑：</p>
+<h2 id="起容器时把重启策略补上"><a href="#起容器时把重启策略补上" class="headerlink" title="起容器时把重启策略补上"></a>起容器时把重启策略补上</h2><p>完整的启动命令是这样：</p>
 <p><code>docker run -d -p 8008:80 badapple9/speedtest-x</code></p>
 <p>但少了两样。没写重启策略，机器一重启容器就没了。端口 8008 是随手写的，被占了得换。我习惯补全：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name speedtest-x \</span><br><span class="line">  --restart=always \</span><br><span class="line">  -p 8008:80 \</span><br><span class="line">  badapple9/speedtest-x</span><br></pre></td></tr></table></figure>
@@ -2846,7 +2848,9 @@
     <content><![CDATA[<hr>
 <p><a href="https://github.com/NewFuture/DDNS">https://github.com/NewFuture/DDNS</a></p>
 <p>家里宽带是动态 IP，光猫重启一次地址就变，域名解析得跟着改。这个脚本我用了挺久，跑起来不占什么资源，配置改完扔进 crontab 就不用管了。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git clone https://github.com/NewFuture/DDNS</span><br><span class="line">cd DDNS</span><br><span class="line">&lt;!-- more --&gt;</span><br><span class="line">./run.py #运行一次 生成config.json配置文件</span><br><span class="line">vi config.json #修改 id 域名 token</span><br><span class="line">./task.sh</span><br></pre></td></tr></table></figure>
+<span id="more"></span>
+
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">git clone https://github.com/NewFuture/DDNS</span><br><span class="line">cd DDNS</span><br><span class="line">./run.py #运行一次 生成config.json配置文件</span><br><span class="line">vi config.json #修改 id 域名 token</span><br><span class="line">./task.sh</span><br></pre></td></tr></table></figure>
 
 <p>机器上得有 python3，没有就先装上：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">apt update</span><br><span class="line">apt install -y python3 python3-pip git</span><br></pre></td></tr></table></figure>
@@ -2896,7 +2900,7 @@
 <p>日常控制服务用这些：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">./AdGuardHome -s uninstall  <span class="comment"># 卸载服务</span></span><br><span class="line">./AdGuardHome -s start      <span class="comment"># 启动</span></span><br><span class="line">./AdGuardHome -s stop       <span class="comment"># 停止</span></span><br><span class="line">./AdGuardHome -s restart    <span class="comment"># 重启</span></span><br><span class="line">./AdGuardHome -s status     <span class="comment"># 看状态</span></span><br></pre></td></tr></table></figure>
 
-<p>原文那几行把命令和说明连在一起了（<code>-s uninstall- 卸载</code>），实际敲的时候别带后面的中划线和汉字。</p>
+<p>敲的时候只取命令部分，后面的中划线和汉字是说明，别带上。</p>
 <h2 id="让全屋设备走它"><a href="#让全屋设备走它" class="headerlink" title="让全屋设备走它"></a>让全屋设备走它</h2><p>路由器 DHCP 里把 DNS 指向这台机器的 IP，全屋设备就都过 AdGuardHome 了。上游 DNS 建议配加密的（DoT&#x2F;DoH），日志和过滤规则按自己需要加。</p>
 <p>53 端口被 systemd-resolved 占用的话先停掉它，不然 AdGuardHome 起不来：<code>systemctl stop systemd-resolved</code>。</p>
 ]]></content>
@@ -3041,7 +3045,7 @@
 
 <p>卸载脚本会问要不要删网站数据，按自己情况选，删之前先备份 <code>/www/wwwroot</code>。</p>
 <p>面板命令 <code>bt</code> 很好用：<code>bt 6</code> 看面板信息、<code>bt 5</code> 重置密码、<code>bt 1</code> 重启，忘了就用 <code>bt</code> 看菜单。</p>
-<p>关于降级：7.7 之后某些功能有变化，想降版本直接用面板自带的更新脚本或者官方降级包，别用第三方工具。网上那些所谓”去除强登”的脚本改的是面板登录逻辑，属于绕过官方验证，风险自己担，我这里不收录。原文里那个 <code>download.btpanel.cm</code> 的工具脚本地址已经失效了，也别再找。</p>
+<p>关于降级：7.7 之后某些功能有变化，想降版本直接用面板自带的更新脚本或者官方降级包，别用第三方工具。网上那些所谓”去除强登”的脚本改的是面板登录逻辑，属于绕过官方验证，风险自己担，我不收录。</p>
 <h2 id="aaPanel（国际版）"><a href="#aaPanel（国际版）" class="headerlink" title="aaPanel（国际版）"></a>aaPanel（国际版）</h2><p>CentOS&#x2F;Debian&#x2F;Fedora：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget -O install.sh http://www.aapanel.com/script/install-en.sh &amp;&amp; bash install.sh</span><br></pre></td></tr></table></figure>
 
@@ -3074,18 +3078,17 @@
 <p>完整的重装示例：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">bash &lt;(wget --no-check-certificate -qO- <span class="string">&#x27;https://raw.githubusercontent.com/MoeClub/Note/master/InstallNET.sh&#x27;</span>) -d 11 -v 64 -p <span class="string">&#x27;你的密码&#x27;</span> -port 22</span><br></pre></td></tr></table></figure>
 
-<h2 id="开-BBR"><a href="#开-BBR" class="headerlink" title="开 BBR"></a>开 BBR</h2><p>原文的 <code>lsmod  grep bbr</code> 少了管道符，补上：</p>
+<h2 id="开-BBR"><a href="#开-BBR" class="headerlink" title="开 BBR"></a>开 BBR</h2><p>看 BBR 有没有加载，管道符别漏：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">bash -c <span class="string">&#x27;echo &quot;net.core.default_qdisc=fq&quot; &gt;&gt; /etc/sysctl.conf&#x27;</span></span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;net.ipv4.tcp_congestion_control=bbr&quot;</span> &gt;&gt; /etc/sysctl.conf</span><br><span class="line">sysctl -p</span><br><span class="line">sysctl net.ipv4.tcp_available_congestion_control</span><br><span class="line">lsmod | grep bbr</span><br></pre></td></tr></table></figure>
 
-<p>最后一条有输出就说明 BBR 加载成功。第一行原文写成 <code>bash /etc/sysctl.conf</code>，那是错的，这里换成正确的写法。</p>
-<h2 id="测速脚本"><a href="#测速脚本" class="headerlink" title="测速脚本"></a>测速脚本</h2><p>SuperBench 的 <code>git.io/superbench.sh</code> 短链已经失效（git.io 关停），这条删掉，别再找。</p>
-<p>Bench.sh 还能用，原文少了个管道符，补上：</p>
+<p>最后一条有输出就说明 BBR 加载成功。注意第一行是往文件里追加，不是执行这个文件。</p>
+<h2 id="测速脚本"><a href="#测速脚本" class="headerlink" title="测速脚本"></a>测速脚本</h2><p>Bench.sh 用起来最省事，管道符别漏：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">wget -qO- bench.sh | bash</span><br></pre></td></tr></table></figure>
 
 <p>或者用 curl：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl -Lso- bench.sh | bash</span><br></pre></td></tr></table></figure>
 
-<p>三网测速那条原文只有个 <code>bash</code>，没具体内容，这里不猜脚本来源，需要的话去项目主页拿最新命令。</p>
+<p>三网测速的脚本换得勤，去项目主页拿最新命令最稳。</p>
 ]]></content>
       <categories>
         <category>脚本与备忘</category>
@@ -3110,7 +3113,7 @@
 <p>两个都留着。stream1 是主码流，画面最清楚，码率也最高。stream2 是子码流，分辨率低一档，多画面预览、手机上瞄一眼，用这个，省带宽也省 CPU。</p>
 <p>地址拆开看：<code>rtsp://用户名:密码@IP:554/路径</code>。admin 是默认用户名，123456 是示例里的密码，实际是你激活设备时自己设的那个，照着抄没用。554 是 RTSP 的默认端口，一般不用改。</p>
 <h2 id="用之前要做的两件事"><a href="#用之前要做的两件事" class="headerlink" title="用之前要做的两件事"></a>用之前要做的两件事</h2><p>一是开 RTSP 或 ONVIF。有的固件默认关着，手机 App 的设备设置里能找到开关，位置各版本不一样，翻不到就问客服。没开的话，地址再对也是 401。</p>
-<p>二是固定 IP。摄像头走 DHCP，路由器重启换个地址，上面的 URL 就失效了。在路由器里做静态绑定，别在摄像头里写死，换路由器的时候容易忘。</p>
+<p>二是固定 IP。摄像头走 DHCP，路由器重启换个地址，上面的 URL 就对不上了。在路由器里做静态绑定，别在摄像头里写死，换路由器的时候容易忘。</p>
 <h2 id="先测通再折腾别的"><a href="#先测通再折腾别的" class="headerlink" title="先测通再折腾别的"></a>先测通再折腾别的</h2><p>VLC 打开”媒体 → 打开网络串流”，粘地址，能出画面就说明通了。命令行也行：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">ffplay -rtsp_transport tcp <span class="string">&quot;rtsp://admin:密码@192.168.2.3:554/stream2&quot;</span></span><br></pre></td></tr></table></figure>
 
@@ -3150,7 +3153,7 @@
 <h2 id="服务管理"><a href="#服务管理" class="headerlink" title="服务管理"></a>服务管理</h2><p>Armbian 用 systemd，日常这几条够用：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">systemctl start AdGuardHome     <span class="comment"># 启动</span></span><br><span class="line">systemctl <span class="built_in">enable</span> AdGuardHome    <span class="comment"># 开机自启</span></span><br><span class="line">systemctl restart AdGuardHome   <span class="comment"># 重启</span></span><br><span class="line">systemctl stop AdGuardHome      <span class="comment"># 停止</span></span><br><span class="line">systemctl status AdGuardHome    <span class="comment"># 看状态</span></span><br></pre></td></tr></table></figure>
 
-<p>原文写的 <code>systemctl uninstall AdGuardHome</code> 是错的，systemctl 没有 uninstall 子命令。要卸载服务得用 AdGuardHome 自己的命令：</p>
+<p>systemctl 没有 uninstall 子命令，要卸载服务得用 AdGuardHome 自己的命令：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">./AdGuardHome -s uninstall</span><br></pre></td></tr></table></figure>
 
 <p>玩客云内存小，过滤规则别加太多，不然易卡。上游 DNS 配个稳定的，路由器 DHCP 的 DNS 指向玩客云 IP，全屋设备就都走它了。</p>
@@ -3171,7 +3174,7 @@
     <content><![CDATA[<p>N1 刷了 Armbian 装了宝塔，跑着 NextCloud 和 Cloudreve，靠 IPv6 从外网访问。为了个 DDNS 专门跑 Docker 太浪费，直接用宝塔的计划任务执行脚本就行。</p>
 <span id="more"></span>
 
-<h2 id="脚本"><a href="#脚本" class="headerlink" title="脚本"></a>脚本</h2><p>把下面这段存成 <code>/root/aliddns.sh</code>。原文的管道符 <code>|</code> 在转换时全丢了（<code>ip addr show eth0  grep</code> 这种），跑起来会报错，我这里全部补好了：</p>
+<h2 id="脚本"><a href="#脚本" class="headerlink" title="脚本"></a>脚本</h2><p>把下面这段存成 <code>/root/aliddns.sh</code>。管道符 <code>|</code> 一个都不能少，少了脚本跑不起来：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">aliddnsipv6_ak=<span class="string">&quot;**********&quot;</span></span><br><span class="line">aliddnsipv6_sk=<span class="string">&quot;************************&quot;</span></span><br><span class="line">aliddnsipv6_name1=<span class="string">&#x27;www&#x27;</span></span><br><span class="line">aliddnsipv6_domain=<span class="string">&#x27;xxx.com&#x27;</span></span><br><span class="line">aliddnsipv6_ttl=<span class="string">&quot;600&quot;</span></span><br><span class="line"><span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$aliddnsipv6_name1</span>&quot;</span> = <span class="string">&quot;@&quot;</span> ]</span><br><span class="line"><span class="keyword">then</span></span><br><span class="line">  aliddnsipv6_name=<span class="variable">$aliddnsipv6_domain</span></span><br><span class="line"><span class="keyword">else</span></span><br><span class="line">  aliddnsipv6_name=<span class="variable">$aliddnsipv6_name1</span>.<span class="variable">$aliddnsipv6_domain</span></span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line">now=`<span class="built_in">date</span>`</span><br><span class="line"><span class="function"><span class="title">die</span></span> () &#123;</span><br><span class="line">    <span class="built_in">echo</span> <span class="variable">$1</span></span><br><span class="line">&#125;</span><br><span class="line">ipv6s=`ip addr show eth0 | grep <span class="string">&quot;inet6.*global&quot;</span> | awk <span class="string">&#x27;&#123;print $2&#125;&#x27;</span> | awk -F<span class="string">&quot;/&quot;</span> <span class="string">&#x27;&#123;print $1&#125;&#x27;</span>` || die <span class="string">&quot;<span class="variable">$ipv6</span>&quot;</span></span><br><span class="line"><span class="keyword">for</span> ipv6 <span class="keyword">in</span> <span class="variable">$ipv6s</span></span><br><span class="line"><span class="keyword">do</span></span><br><span class="line">  <span class="built_in">break</span></span><br><span class="line"><span class="keyword">done</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$ipv6</span></span><br><span class="line">current_ipv6=`nslookup -query=AAAA <span class="variable">$aliddnsipv6_name</span> 2&gt;&amp;1`</span><br><span class="line">current_ipv6=`<span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$current_ipv6</span>&quot;</span> | grep <span class="string">&#x27;Address: &#x27;</span> | <span class="built_in">tail</span> -n1 | awk <span class="string">&#x27;&#123;print $NF&#125;&#x27;</span>`</span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$current_ipv6</span></span><br><span class="line"><span class="keyword">if</span> [ <span class="string">&quot;$?&quot;</span> -eq <span class="string">&quot;0&quot;</span> ]</span><br><span class="line"><span class="keyword">then</span></span><br><span class="line">    current_ipv6=`<span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$current_ipv6</span>&quot;</span> | grep <span class="string">&#x27;Address: &#x27;</span> | <span class="built_in">tail</span> -n1 | awk <span class="string">&#x27;&#123;print $NF&#125;&#x27;</span>`</span><br><span class="line">    <span class="built_in">echo</span> <span class="variable">$current_ipv6</span></span><br><span class="line">    <span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$ipv6</span>&quot;</span> = <span class="string">&quot;<span class="variable">$current_ipv6</span>&quot;</span> ]</span><br><span class="line">    <span class="keyword">then</span></span><br><span class="line">        <span class="built_in">echo</span> <span class="string">&quot;skipping&quot;</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line"><span class="comment"># fix when A record removed by manual dns is always update error</span></span><br><span class="line"><span class="keyword">else</span></span><br><span class="line">    <span class="built_in">unset</span> aliddnsipv6_record_id</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line">timestamp=`<span class="built_in">date</span> -u <span class="string">&quot;+%Y-%m-%dT%H%%3A%M%%3A%SZ&quot;</span>`</span><br><span class="line"><span class="function"><span class="title">urlencode</span></span>() &#123;</span><br><span class="line">    out=<span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">while</span> <span class="built_in">read</span> -n1 c</span><br><span class="line">    <span class="keyword">do</span></span><br><span class="line">        <span class="keyword">case</span> <span class="variable">$c</span> <span class="keyword">in</span></span><br><span class="line">            [a-zA-Z0-9._-]) out=<span class="string">&quot;$out<span class="variable">$c</span>&quot;</span> ;;</span><br><span class="line">            *) out=<span class="string">&quot;<span class="variable">$out</span>`printf &#x27;%%%02X&#x27; &quot;</span><span class="string">&#x27;$c&quot;`&quot; ;;</span></span><br><span class="line"><span class="string">        esac</span></span><br><span class="line"><span class="string">    done</span></span><br><span class="line"><span class="string">    echo -n $out</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string">enc() &#123;</span></span><br><span class="line"><span class="string">    echo -n &quot;$1&quot; | urlencode</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string">send_request() &#123;</span></span><br><span class="line"><span class="string">    local args=&quot;AccessKeyId=$aliddnsipv6_ak&amp;Action=$1&amp;Format=json&amp;$2&amp;Version=2015-01-09&quot;</span></span><br><span class="line"><span class="string">    local hash=$(echo -n &quot;GET&amp;%2F&amp;$(enc &quot;$args&quot;)&quot; | openssl dgst -sha1 -hmac &quot;$aliddnsipv6_sk&amp;&quot; -binary | openssl base64)</span></span><br><span class="line"><span class="string">    curl -s &quot;http://alidns.aliyuncs.com/?$args&amp;Signature=$(enc &quot;$hash&quot;)&quot;</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string">get_recordid() &#123;</span></span><br><span class="line"><span class="string">    grep -Eo &#x27;</span><span class="string">&quot;RecordId&quot;</span>:<span class="string">&quot;[0-9]+&quot;</span><span class="string">&#x27; | cut -d&#x27;</span>:<span class="string">&#x27; -f2 | tr -d &#x27;</span><span class="string">&quot;&#x27;</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string">query_recordid() &#123;</span></span><br><span class="line"><span class="string">    send_request &quot;</span>DescribeSubDomainRecords<span class="string">&quot; &quot;</span>SignatureMethod=HMAC-SHA1&amp;SignatureNonce=<span class="variable">$timestamp</span>&amp;SignatureVersion=1.0&amp;SubDomain=<span class="variable">$aliddnsipv6_name</span>&amp;Timestamp=<span class="variable">$timestamp</span>&amp;Type=AAAA<span class="string">&quot;</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string">update_record() &#123;</span></span><br><span class="line"><span class="string">    send_request &quot;</span>UpdateDomainRecord<span class="string">&quot; &quot;</span>RR=<span class="variable">$aliddnsipv6_name1</span>&amp;RecordId=<span class="variable">$1</span>&amp;SignatureMethod=HMAC-SHA1&amp;SignatureNonce=<span class="variable">$timestamp</span>&amp;SignatureVersion=1.0&amp;TTL=<span class="variable">$aliddnsipv6_ttl</span>&amp;Timestamp=<span class="variable">$timestamp</span>&amp;Type=AAAA&amp;Value=$(enc <span class="variable">$ipv6</span>)<span class="string">&quot;</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string">add_record() &#123;</span></span><br><span class="line"><span class="string">    send_request &quot;</span>AddDomainRecord&amp;DomainName=<span class="variable">$aliddnsipv6_domain</span><span class="string">&quot; &quot;</span>RR=<span class="variable">$aliddnsipv6_name1</span>&amp;SignatureMethod=HMAC-SHA1&amp;SignatureNonce=<span class="variable">$timestamp</span>&amp;SignatureVersion=1.0&amp;TTL=<span class="variable">$aliddnsipv6_ttl</span>&amp;Timestamp=<span class="variable">$timestamp</span>&amp;Type=AAAA&amp;Value=$(enc <span class="variable">$ipv6</span>)<span class="string">&quot;</span></span><br><span class="line"><span class="string">&#125;</span></span><br><span class="line"><span class="string"># add support */%2A and @/%40 record</span></span><br><span class="line"><span class="string">if [ &quot;</span><span class="variable">$aliddnsipv6_record_id</span><span class="string">&quot; = &quot;</span><span class="string">&quot; ]</span></span><br><span class="line"><span class="string">then</span></span><br><span class="line"><span class="string">    aliddnsipv6_record_id=`query_recordid | get_recordid`</span></span><br><span class="line"><span class="string">fi</span></span><br><span class="line"><span class="string">if [ &quot;</span><span class="variable">$aliddnsipv6_record_id</span><span class="string">&quot; = &quot;</span><span class="string">&quot; ]</span></span><br><span class="line"><span class="string">then</span></span><br><span class="line"><span class="string">    aliddnsipv6_record_id=`add_record | get_recordid`</span></span><br><span class="line"><span class="string">    echo &quot;</span>added record <span class="variable">$aliddnsipv6_record_id</span><span class="string">&quot;</span></span><br><span class="line"><span class="string">else</span></span><br><span class="line"><span class="string">    update_record <span class="variable">$aliddnsipv6_record_id</span></span></span><br><span class="line"><span class="string">    echo &quot;</span>updated record <span class="variable">$aliddnsipv6_record_id</span><span class="string">&quot;</span></span><br><span class="line"><span class="string">fi</span></span><br></pre></td></tr></table></figure>
 
 <h2 id="参数怎么填"><a href="#参数怎么填" class="headerlink" title="参数怎么填"></a>参数怎么填</h2><p>AccessKey ID 和 Secret 在阿里云控制台的「AccessKey 管理」里拿：</p>
@@ -3335,7 +3338,6 @@
 
 <p>找到 <code>onedrive-international</code> 这一段：<code>client_id</code> 换成刚才复制的应用程序 ID，<code>client_secret</code> 换成客户端密码的值。保存后再走正常登录流程就行。</p>
 <h2 id="几句提醒"><a href="#几句提醒" class="headerlink" title="几句提醒"></a>几句提醒</h2><p>客户端密码和 ID 等同于账号凭证，别贴到公开地方。24 个月到期前记得重新生成并更新配置，不然插件又会挂。</p>
-<p>原文末尾那个 <a href="https://hostloc.com/forum.php?mod=viewthread&tid=879895&highlight=e5">hostloc 帖子</a> 是出处，需要登录才能看。</p>
 ]]></content>
       <categories>
         <category>VPS 与服务器</category>
@@ -3355,7 +3357,7 @@
 
 <p>脚本支持装 Debian 9 以上和 Ubuntu 16.04 以上。</p>
 <p>为什么不支持 Debian 8 或更低？网卡驱动的问题，装完起不来网。</p>
-<p>为什么不支持新版 CentOS？作者原话是不会用 CentOS，那就别问了。</p>
+<p>为什么不支持新版 CentOS？维护脚本的人不用 CentOS，就没做适配。</p>
 <p>默认 root 密码是 <code>GeekN.net</code>，装完第一件事改掉。</p>
 <p>详细参数和各平台用法看<a href="https://moeclub.org/2018/04/03/603/">萌咖原帖</a>，以甲骨文装 Debian 9 并带上额外驱动为例：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 在原始系统里执行，按提示选版本</span></span><br><span class="line">bash &lt;(wget --no-check-certificate -qO- <span class="string">&#x27;https://raw.githubusercontent.com/MoeClub/Note/master/InstallNET.sh&#x27;</span>) -d 9 -v 64 -p <span class="string">&#x27;新root密码&#x27;</span> -port 22</span><br></pre></td></tr></table></figure>
@@ -3391,7 +3393,7 @@
 <p>我一般放通加保存一起做。要彻底不要 iptables 的话用 <code>apt-get purge iptables-persistent</code>，别用 remove，留着配置还会在。</p>
 <h2 id="改-root-密码"><a href="#改-root-密码" class="headerlink" title="改 root 密码"></a>改 root 密码</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;root:你的密码&#x27;</span> | <span class="built_in">sudo</span> chpasswd</span><br></pre></td></tr></table></figure>
 
-<p>原文那条 <code>echo root:密码 sudo chpasswd root</code> 少了管道符，实际敲会没反应。<code>root:密码</code> 的冒号后面别加空格。</p>
+<p>管道符别漏，少了会没反应。<code>root:密码</code> 的冒号后面别加空格。</p>
 <p>也可以直接：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">passwd root</span><br></pre></td></tr></table></figure>
 
@@ -3403,7 +3405,7 @@
 <p>保险起见，在 <code>/etc/ssh/sshd_config</code> 里把 <code>Port 22</code> 也加上，重启后确认新端口能连，再回头注释掉 22。</p>
 <h2 id="重启并验证"><a href="#重启并验证" class="headerlink" title="重启并验证"></a>重启并验证</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">service ssh restart</span><br><span class="line">netstat -antp | grep ssh</span><br></pre></td></tr></table></figure>
 
-<p>原文 <code>netstat -antp grep ssh</code> 少了管道符，补上才查得到监听端口。</p>
+<p>管道符别漏，不然查不到监听端口。</p>
 <p>新开一个终端用新端口、root 密码登录测试，确认能进再关掉旧窗口。别改完就把当前会话断了，万一配置错了就进不去了。</p>
 <h2 id="防火墙再兜个底"><a href="#防火墙再兜个底" class="headerlink" title="防火墙再兜个底"></a>防火墙再兜个底</h2><p>改端口之后连不上，多半是云安全组没放行新端口。甲骨文后台的 ingress rules 要把新端口加上。</p>
 <p>机器内部再确认一遍：</p>
@@ -3560,11 +3562,8 @@
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 全自动装 Ubuntu 16.04 x64</span></span><br><span class="line">bash InstallNET.sh -u 16.04 -v 64 -a</span><br><span class="line"></span><br><span class="line"><span class="comment"># 全自动装 Debian 9 x64</span></span><br><span class="line">bash InstallNET.sh -d 9 -v 64 -a</span><br><span class="line"></span><br><span class="line"><span class="comment"># Debian 10 x64，用中科大镜像源（国内服务器）</span></span><br><span class="line">bash InstallNET.sh -d 10 -v 64 -a --mirror <span class="string">&#x27;http://mirrors.ustc.edu.cn/debian/&#x27;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 全自动装 CentOS 6.7 x64</span></span><br><span class="line">bash InstallNET.sh -c 6.7 -v 64 -a</span><br></pre></td></tr></table></figure>
 
 <p>国内机器走官方源慢，加 <code>--mirror</code> 指向中科大能快不少。</p>
-<h2 id="腾讯云轻量-DD-Windows"><a href="#腾讯云轻量-DD-Windows" class="headerlink" title="腾讯云轻量 DD Windows"></a>腾讯云轻量 DD Windows</h2><p>原文的 <code>tutu.bid</code> 两个地址都失效了（脚本和镜像都拉不到），别再照着敲。想在腾讯云轻量上装 Windows，去腾讯云控制台用官方的「重装系统」功能选 Windows 镜像，或者自己挂载 ISO，比 DD 稳。</p>
-<p>原来的命令留个记录（已失效，别执行）：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># wget --no-check-certificate -qO InstallNET.sh &#x27;https://tutu.bid/bash/InstallNET.sh&#x27;</span></span><br><span class="line"><span class="comment"># bash InstallNET.sh -dd &#x27;https://tutu.bid/os/dd/win10ltsc_x64.tar.gz&#x27;</span></span><br></pre></td></tr></table></figure>
-
-<h2 id="改回内网软件源"><a href="#改回内网软件源" class="headerlink" title="改回内网软件源"></a>改回内网软件源</h2><p>腾讯云的机器重装后公网源慢，改回内网源能快不少。原文这里只有一个空的 <code>cat</code>，没给具体内容，这里不猜配置。改源的方法：编辑 <code>/etc/apt/sources.list</code>，把地址换成 <code>http://mirrors.tencentyun.com/debian/</code>，然后 <code>apt update</code> 即可。</p>
+<h2 id="腾讯云轻量-DD-Windows"><a href="#腾讯云轻量-DD-Windows" class="headerlink" title="腾讯云轻量 DD Windows"></a>腾讯云轻量 DD Windows</h2><p>想在腾讯云轻量上装 Windows，直接用控制台的「重装系统」功能选 Windows 镜像，或者自己挂载 ISO，比 DD 稳得多。DD 那套是给没有 ISO 挂载权限的机器用的，能走官方途径就别绕。</p>
+<h2 id="改回内网软件源"><a href="#改回内网软件源" class="headerlink" title="改回内网软件源"></a>改回内网软件源</h2><p>腾讯云的机器重装后公网源慢，改回内网源能快不少。编辑 <code>/etc/apt/sources.list</code>，把地址换成 <code>http://mirrors.tencentyun.com/debian/</code>，然后 <code>apt update</code> 即可。</p>
 <p>DD 之前把重要数据备份下来，脚本会清空磁盘。重装完记得改 root 密码、更新源、装基础工具。</p>
 ]]></content>
       <categories>
@@ -3590,7 +3589,7 @@
 <p>找到这两行并改掉：</p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">PermitRootLogin yes</span><br><span class="line">PasswordAuthentication yes</span><br></pre></td></tr></table></figure>
 
-<p>原文写的 <code>/sshd_config</code> 是错的，配置文件在 <code>/etc/ssh/sshd_config</code>。</p>
+<p>配置文件在 <code>/etc/ssh/sshd_config</code>，别写成根目录下的 <code>/sshd_config</code>。</p>
 <p>vi 的基本操作：按 <code>i</code> 进编辑模式，改完按 <code>Esc</code> 退出，然后 <code>:wq</code> 保存退出。改错了不想保存就 <code>:q!</code>。</p>
 <h2 id="重启"><a href="#重启" class="headerlink" title="重启"></a>重启</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">reboot</span><br></pre></td></tr></table></figure>
 
@@ -3650,7 +3649,7 @@
 <p>如果 configure 那步报错，指定 ARM 平台再试：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">./configure -prefix=/usr/local --build arm-pc-linux</span><br></pre></td></tr></table></figure>
 
-<p>原文写的是 <code>–build</code>（长横线），那是排版弄出来的，实际是两个短横线，照抄会报错。</p>
+<p>注意是两个短横线 <code>--build</code>，从网页复制经常变成中文长横 <code>–</code>，照着抄会报错。</p>
 <p>装完建软链：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="built_in">ln</span> -s /usr/local/lib/libiconv.so /usr/lib</span><br><span class="line"><span class="built_in">ln</span> -s /usr/local/lib/libiconv.so.2 /usr/lib/libiconv.so.2</span><br></pre></td></tr></table></figure>
 
@@ -3682,7 +3681,7 @@
 <h2 id="写-Dockerfile"><a href="#写-Dockerfile" class="headerlink" title="写 Dockerfile"></a>写 Dockerfile</h2><p>下面这份把 frp 二进制打进 alpine 镜像，顺手把时区改成上海，按架构自动选 amd64 或 arm64 的包：</p>
 <figure class="highlight dockerfile"><table><tr><td class="code"><pre><span class="line"><span class="keyword">FROM</span> alpine</span><br><span class="line"><span class="keyword">MAINTAINER</span> Stille </span><br><span class="line"><span class="keyword">ENV</span> FRP_VERSION <span class="number">0.38</span>.<span class="number">0</span></span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> <span class="built_in">set</span> -xe &amp;&amp; \</span></span><br><span class="line"><span class="language-bash">    apk add tzdata &amp;&amp; \</span></span><br><span class="line"><span class="language-bash">    <span class="built_in">cp</span> /usr/share/zoneinfo/Asia/Shanghai /etc/localtime &amp;&amp; \</span></span><br><span class="line"><span class="language-bash">    <span class="built_in">echo</span> <span class="string">&quot;Asia/Shanghai&quot;</span> &gt; /etc/timezone &amp;&amp; \</span></span><br><span class="line"><span class="language-bash">    apk del tzdata</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> <span class="built_in">set</span> -x &amp;&amp; \</span></span><br><span class="line"><span class="language-bash">    <span class="keyword">if</span> [ <span class="string">&quot;<span class="subst">$(uname -m)</span>&quot;</span> = <span class="string">&quot;x86_64&quot;</span> ]; <span class="keyword">then</span> <span class="built_in">export</span> PLATFORM=amd64 ; <span class="keyword">else</span> <span class="keyword">if</span> [ <span class="string">&quot;<span class="subst">$(uname -m)</span>&quot;</span> = <span class="string">&quot;aarch64&quot;</span> ]; <span class="keyword">then</span> <span class="built_in">export</span> PLATFORM=arm64 ; <span class="keyword">fi</span> <span class="keyword">fi</span> &amp;&amp; \</span></span><br><span class="line"><span class="language-bash">    wget --no-check-certificate https://github.com/fatedier/frp/releases/download/v<span class="variable">$&#123;FRP_VERSION&#125;</span>/frp_<span class="variable">$&#123;FRP_VERSION&#125;</span>_linux_<span class="variable">$&#123;PLATFORM&#125;</span>.tar.gz &amp;&amp; \ </span></span><br><span class="line">    tar xzf frp_$&#123;FRP_VERSION&#125;_linux_$&#123;PLATFORM&#125;.tar.gz &amp;&amp; \</span><br><span class="line">    cd frp_$&#123;FRP_VERSION&#125;_linux_$&#123;PLATFORM&#125; &amp;&amp; \</span><br><span class="line">    mkdir /frp &amp;&amp; \</span><br><span class="line">    mv frps frps.ini /frp &amp;&amp; \</span><br><span class="line">    cd .. &amp;&amp; \</span><br><span class="line">    rm -rf *.tar.gz frp_$&#123;FRP_VERSION&#125;_linux_$&#123;PLATFORM&#125;</span><br><span class="line"><span class="keyword">VOLUME</span><span class="language-bash"> /frp</span></span><br><span class="line"><span class="keyword">CMD</span><span class="language-bash"> /frp/frps -c /frp/frps.ini</span></span><br></pre></td></tr></table></figure>
 
-<p>说明一下：原文这份 Dockerfile 有两个坑。一是 <code>else if ... fi fi</code> 这种嵌套写法在 sh 里会报语法错，得写成 <code>elif ... fi</code>；二是第 42 行反斜杠后面跟了个空格（<code>&amp;&amp; \ </code>），转义失效，构建会断。我按原样贴出来了，实际用的时候改掉这两处。</p>
+<p>这份 Dockerfile 有两个坑。一是 <code>else if ... fi fi</code> 这种嵌套写法在 sh 里会报语法错，得写成 <code>elif ... fi</code>；二是反斜杠后面不能跟空格（<code>&amp;&amp; \ </code>），否则转义断掉，构建会失败。照抄的时候改掉这两处。</p>
 <p><code>MAINTAINER</code> 现在也过时了，推荐用 <code>LABEL maintainer=&quot;xxx&quot;</code>。版本号 <code>FRP_VERSION</code> 抽成 ENV，升级只改一处。</p>
 <h2 id="构建和跑"><a href="#构建和跑" class="headerlink" title="构建和跑"></a>构建和跑</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">docker build -t mydaoke/frps:0.38 .</span><br></pre></td></tr></table></figure>
 
@@ -3718,7 +3717,7 @@
 <h2 id="写-DDNS-脚本"><a href="#写-DDNS-脚本" class="headerlink" title="写 DDNS 脚本"></a>写 DDNS 脚本</h2><p>脚本从网卡上抓 IPv6 地址，调 Cloudflare API 更新 AAAA 记录：</p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="meta">#!/bin/bash</span></span><br><span class="line">localIpv6=$(ip -6 a | grep global | awk <span class="string">&#x27;&#123;print $2&#125;&#x27;</span> | awk -F <span class="string">&#x27;/&#x27;</span> <span class="string">&#x27;&#123;print $1&#125;&#x27;</span> | <span class="built_in">head</span> -n1)</span><br><span class="line"><span class="built_in">echo</span> <span class="string">&quot;ipv6 is: <span class="variable">$localIpv6</span>, updating to CloudFlare...&quot;</span></span><br><span class="line">curl -X PUT https://api.cloudflare.com/client/v4/zones/<span class="variable">$zone</span>/dns_records/<span class="variable">$domain</span> \</span><br><span class="line">  -H <span class="string">&#x27;Content-Type: application/json&#x27;</span> \</span><br><span class="line">  -H <span class="string">&#x27;X-Auth-Email: youremail@example.com&#x27;</span> \</span><br><span class="line">  -H <span class="string">&#x27;X-Auth-Key: yourapikey&#x27;</span> \</span><br><span class="line">  -H <span class="string">&#x27;cache-control: no-cache&#x27;</span> \</span><br><span class="line">  -d <span class="string">&#x27;&#123;&quot;type&quot;: &quot;AAAA&quot;,&quot;proxied&quot;: false,&quot;name&quot;: &quot;example.com&quot;,&quot;content&quot;: &quot;&#x27;</span><span class="variable">$localIpv6</span><span class="string">&#x27;&quot;&#125;&#x27;</span></span><br></pre></td></tr></table></figure>
 
-<p>原文里 <code>ip -6 a grep global awk ...</code> 少了管道符 <code>|</code>，直接跑会报错，上面是修好的，还加了 <code>head -n1</code> 防止抓到多个地址。</p>
+<p>管道符 <code>|</code> 别漏，少了会报错。<code>head -n1</code> 是为了防止抓到多个地址。</p>
 <p>几个变量要自己填：</p>
 <ul>
 <li><code>$zone</code>：Cloudflare 后台的 Zone ID</li>

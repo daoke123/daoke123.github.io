@@ -209,9 +209,7 @@
       <title>vps常用一键脚本与命令</title>
       <link>https://189.cloudns.org/2022/11/10/vps%E5%B8%B8%E7%94%A8%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%91%BD%E4%BB%A4/</link>
       <description>
-        <![CDATA[<p>VPS 重装完系统，这几条基本每次都要走一遍。懒得翻笔记，干脆都放这儿。</p>
-<p>先把源更新一下。</p>
-<figure class="highlight bash"><table><t]]>
+        <![CDATA[<p>VPS 重装完系统，这几条基本每次都要走一遍。懒得翻笔记，干脆都放这儿。</p>]]>
       </description>
       <author>老王笔记</author>
       <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
@@ -468,7 +466,7 @@
       <link>https://189.cloudns.org/2021/12/21/4%E8%A1%8C%E5%91%BD%E4%BB%A4%EF%BC%8C%E8%AE%BE%E7%BD%AE80%E5%92%8C443%E5%8F%AA%E5%85%81%E8%AE%B8CF%E8%AE%BF%E9%97%AE%EF%BC%8C%E9%98%B2%E6%AD%A2%E8%A2%AB%E6%89%AB%E3%80%82/</link>
       <description>
         <![CDATA[<hr>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</sp]]>
+<p>只让 Cloudflare 的节点访问 80 和 443，其他来源一律 DROP。防火墙层面就把扫描挡在外面。</p>]]>
       </description>
       <author>老王笔记</author>
       <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>
@@ -674,7 +672,7 @@
       <title>一键DD脚本</title>
       <link>https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/</link>
       <description>
-        <![CDATA[<p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。</p>]]>
+        <![CDATA[<p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。</p>]]>
       </description>
       <author>老王笔记</author>
       <category domain="https://189.cloudns.org/categories/VPS-%E4%B8%8E%E6%9C%8D%E5%8A%A1%E5%99%A8/">VPS 与服务器</category>
@@ -753,9 +751,7 @@
         <![CDATA[<hr>
 <p>克隆 GitHub 上的仓库，卡在 <code>Receiving objects</code> 半天不动，进度条一格一格挪，这事谁碰上都烦。</p>
 <p>比如：</p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/lxk0301/jd_scripts.git</span><br></pre></td></tr></table></figure>
-
-<p>以前有个偷懒的办法，在 com 后面加 <code>.cnpmjs.org</code>，走国内镜像。这个镜像早就停了，域名解析不到，老教程里还在传，改完只会多等一次超时。别照着抄了。</p>]]>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git clone https://github.com/nodejs/node.git</span><br></pre></td></tr></table></figure>]]>
       </description>
       <author>老王笔记</author>
       <category domain="https://189.cloudns.org/categories/%E8%84%9A%E6%9C%AC%E4%B8%8E%E5%A4%87%E5%BF%98/">脚本与备忘</category>
@@ -904,7 +900,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">date</span></span><br><span class="line"><span class="built_in">date</span> -R</span><br></pre></td></tr></table></figure>
 
 <p>第一条看本地时间对不对，第二条看时区偏移是不是 +0800。差八小时就是没生效，或者你改的是硬件时钟。</p>
-<h2 id="语言环境也跟着改一下"><a href="#语言环境也跟着改一下" class="headerlink" title="语言环境也跟着改一下"></a>语言环境也跟着改一下</h2><p>时区改完，中文输出还是乱码或者英文，那是 locale 的事。原文这里写的 <code>env grep LANG</code> 少了一个管道符，正确的是：</p>
+<h2 id="语言环境也跟着改一下"><a href="#语言环境也跟着改一下" class="headerlink" title="语言环境也跟着改一下"></a>语言环境也跟着改一下</h2><p>时区改完，中文输出还是乱码或者英文，那是 locale 的事。查当前语言环境用这条，管道符别漏：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">env</span> | grep LANG</span><br></pre></td></tr></table></figure>
 
 <p>能看到 <code>LANG=zh_CN.UTF-8</code> 或者 <code>LANG=en_US.UTF-8</code> 这类。想临时切英文环境，直接导出：</p>
@@ -1034,7 +1030,7 @@
       <description>
         <![CDATA[<hr>
 <p><a href="https://github.com/NewFuture/DDNS">https://github.com/NewFuture/DDNS</a></p>
-<p>家里宽]]>
+<p>家里宽带是动态 IP，光猫重启一次地址就变，域名解析得跟着改。这个脚本我用了挺久，跑起来不占什么资源，配置改完扔进 crontab 就不用管了。</p>]]>
       </description>
       <author>老王笔记</author>
       <category domain="https://189.cloudns.org/categories/%E8%BD%AF%E8%B7%AF%E7%94%B1%E4%B8%8E%E7%BD%91%E7%BB%9C/">软路由与网络</category>

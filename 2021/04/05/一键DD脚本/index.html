@@ -18,17 +18,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha256-4Lad8m4ZWW1Lgb9+sMVLYEfnIh7BjV1NQMEe79Pviks=" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"189.cloudns.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":true,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"189.cloudns.org","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.1","exturl":false,"sidebar":{"position":"left","width_expanded":320,"width_dual_column":240,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"default","dark":"stackoverflow-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"flat"},"fold":{"enable":true,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":true,"lazyload":false,"pangu":true,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":150,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"top_n_per_article":3,"unescape":false,"preload":true}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。">
+    <meta name="description" content="DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="一键DD脚本">
 <meta property="og:url" content="https://189.cloudns.org/2021/04/05/%E4%B8%80%E9%94%AEDD%E8%84%9A%E6%9C%AC/index.html">
 <meta property="og:site_name" content="老王笔记">
-<meta property="og:description" content="DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。">
+<meta property="og:description" content="DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2021-04-04T17:02:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T16:41:27.482Z">
+<meta property="article:modified_time" content="2026-12-11T13:01:03.463Z">
 <meta property="article:author" content="老王笔记">
 <meta property="article:tag" content="DD">
 <meta property="article:tag" content="一键脚本">
@@ -105,7 +105,7 @@
 
 
 <nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档</a></li><li class="menu-item menu-item-rss"><a href="/rss2.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-guestbook"><a href="/guestbook/" rel="section"><i class="fa fa-comment-dots fa-fw"></i>guestbook</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签<span class="badge">150</span></a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类<span class="badge">5</span></a></li><li class="menu-item menu-item-archives"><a href="/archives/" rel="section"><i class="fa fa-archive fa-fw"></i>归档<span class="badge">77</span></a></li><li class="menu-item menu-item-rss"><a href="/rss2.xml" rel="section"><i class="fa fa-rss fa-fw"></i>RSS</a></li>
       <li class="menu-item menu-item-search">
         <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
         </a>
@@ -241,6 +241,13 @@
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-11 21:01:03" itemprop="dateModified" datetime="2026-12-11T21:01:03+08:00">2026-12-11</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
         <i class="far fa-folder"></i>
       </span>
       <span class="post-meta-item-text">分类于</span>
@@ -258,10 +265,9 @@
     
     
     
-    <div class="post-body" itemprop="articleBody"><p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。这个 22 合 1 的版本我用了挺久，记一下。</p>
+    <div class="post-body" itemprop="articleBody"><p>DD 脚本就是给机器重装系统用的，尤其甲骨文、谷歌云这种原版系统不好使的时候，一条命令直接刷成干净的 Debian 或 Windows。</p>
 <span id="more"></span>
 
-<p>更新记录：20210127 换了部分 Windows 镜像，20210109 加了 Ubuntu 20.04，20200708 开始对国内主机自动用国内镜像源。</p>
 <h2 id="装前置组件"><a href="#装前置组件" class="headerlink" title="装前置组件"></a>装前置组件</h2><p>Debian&#x2F;Ubuntu：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">apt-get install -y xz-utils openssl gawk file wget screen &amp;&amp; screen -S os</span><br></pre></td></tr></table></figure>
 
@@ -272,15 +278,16 @@
 <p>装之前把缓存刷一下，脚本下载失败多半是源的问题：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">yum makecache &amp;&amp; yum update -y     <span class="comment"># CentOS</span></span><br><span class="line">apt update -y &amp;&amp; apt dist-upgrade -y  <span class="comment"># Debian/Ubuntu</span></span><br></pre></td></tr></table></figure>
 
-<h2 id="跑脚本"><a href="#跑脚本" class="headerlink" title="跑脚本"></a>跑脚本</h2><p>原文的 <code>git.io/betags</code> 短链已经失效了（git.io 在 2022 年关停），别再照着抄。这类脚本现在直接从作者仓库拿，或者用萌咖那套 <code>InstallNET.sh</code>，思路一样：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wget --no-check-certificate -O AutoReinstall.sh 脚本地址 &amp;&amp; <span class="built_in">chmod</span> a+x AutoReinstall.sh &amp;&amp; bash AutoReinstall.sh</span><br></pre></td></tr></table></figure>
+<h2 id="跑脚本"><a href="#跑脚本" class="headerlink" title="跑脚本"></a>跑脚本</h2><p>萌咖那套 InstallNET.sh 最稳，参数清晰，支持的系统也全：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash &lt;(wget --no-check-certificate -qO- <span class="string">&#x27;https://raw.githubusercontent.com/MoeClub/Note/master/InstallNET.sh&#x27;</span>) -d 11 -v 64 -p <span class="string">&#x27;你的root密码&#x27;</span></span><br></pre></td></tr></table></figure>
 
+<p><code>-d</code> 后面跟 Debian 版本号，<code>-c</code> 是 CentOS，<code>-v 64</code> 表示 64 位，<code>-p</code> 设 root 密码。</p>
 <p>国内主机可能拉不到 raw.githubusercontent.com，改 hosts 再试：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;199.232.68.133 raw.githubusercontent.com&quot;</span> &gt;&gt; /etc/hosts</span><br></pre></td></tr></table></figure>
 
 <h2 id="DD-安装界面"><a href="#DD-安装界面" class="headerlink" title="DD 安装界面"></a>DD 安装界面</h2><p>跑起来先问要不要 DD，输入 Y 确认后主机自动获取 IP，输 N 就自己填。选 N 时脚本会检测当前 IP，对了按 Y 用，不对按 N 手填。</p>
-<p>然后选系统，输入编号，99 是自定义镜像。默认密码不是自己设的，介意的话用自定义镜像。</p>
-<p>22 合 1 的编号和默认密码：</p>
+<p>然后选系统，输入编号。有些整合脚本带 99 号自定义镜像选项，用自己准备的镜像包就行。</p>
+<p>常见的整合脚本会内置这些系统，默认密码都是固定的：</p>
 <table>
 <thead>
 <tr>
@@ -399,15 +406,10 @@
 <td align="left">Windows 7 Ent Lite</td>
 <td align="left">nat.ee</td>
 </tr>
-<tr>
-<td align="left">99</td>
-<td align="left">自定义镜像</td>
-<td align="left">自己设</td>
-</tr>
 </tbody></table>
 <p>装完第一件事改密码，这些密码网上都挂着，不改等于裸奔。</p>
 <h2 id="一个坑"><a href="#一个坑" class="headerlink" title="一个坑"></a>一个坑</h2><p>谷歌云原版系统上 DD，自动获取的子网掩码可能是 255.255.255.255，装完直接离线。遇到这种就在提示输网络配置时手填正确的，比如 255.255.255.0。</p>
-<p>脚本和系统镜像都是网上收集的，用之前自己掂量，重要机器别拿来做实验。感谢 Vicer、cxt、hiCasper 这些写脚本的大佬，站长只是搬运工。</p>
+<p>系统镜像来自网络收集，用之前自己掂量，重要机器别拿来做实验。</p>
 
     </div>
 
@@ -417,9 +419,9 @@
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/DD/" rel="tag"># DD</a>
-              <a href="/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/" rel="tag"># 重装系统</a>
-              <a href="/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/" rel="tag"># 一键脚本</a>
+              <a href="/tags/DD/" rel="tag"><i class="fa fa-tag"></i> DD</a>
+              <a href="/tags/%E9%87%8D%E8%A3%85%E7%B3%BB%E7%BB%9F/" rel="tag"><i class="fa fa-tag"></i> 重装系统</a>
+              <a href="/tags/%E4%B8%80%E9%94%AE%E8%84%9A%E6%9C%AC/" rel="tag"><i class="fa fa-tag"></i> 一键脚本</a>
           </div>
 
         
@@ -445,6 +447,7 @@
 
 
 
+    <div class="comments utterances-container"></div>
 </div>
   </main>
 
@@ -480,6 +483,8 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
+<script class="next-config" data-name="utterances" type="application/json">{"enable":true,"repo":"daoke123/blog-comments","issue_term":"pathname","theme":"github-light"}</script>
+<script src="/js/third-party/comments/utterances.js" defer></script>
 
 </body>
 </html>
